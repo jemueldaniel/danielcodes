@@ -6,8 +6,12 @@ test('wallet source is truly dark by default but retains optional light theme',(
  assert.match(page,/<html lang="en" data-theme="dark">/);
  assert.match(page,/id="wallet-dark-prototype"/);
  assert.match(page,/color-scheme:dark/);
+ assert.match(page,/--bg:#0a0e15/);
+ assert.match(page,/--accent:#c5dfff/);
+ assert.match(page,/aria-pressed="true">Light mode/);
  assert.match(page,/localStorage.getItem\('danielcodes-theme'\)/);
- assert.match(page,/class="wallet-ask-fab" href="\/#ask"/);
+ assert.ok(page.includes('<script defer src="/ui-20261011/chat-widget-v9.js"></script>'));
+ assert.doesNotMatch(page,/wallet-ask-fab|filter:grayscale/);
 });
 test('wallet has real readable activity views instead of only JSON',()=>{
  for(const id of ['walletHeroBalance','walletA','walletB','walletIntegrity','walletActivity','walletReceipt','walletTransferPreview','transfer-form','history','result','balance-a','balance-b','supply','reset','replay']){
@@ -34,3 +38,5 @@ test('wallet retains original bounded fictional transfer engine and disclosure',
  const imported=module.replace(/^import \{[^}]+\} from '\.\/ledger\.mjs';/m,'');
  assert.doesNotThrow(()=>new Function(imported));
 });
+
+[executed on device: xlq (8633819c-ff4f-44f0-a467-a05503db33a9)]
