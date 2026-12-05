@@ -31,7 +31,7 @@ $tests = Get-ChildItem apps -Recurse -File -Filter '*.test.mjs' |
 node --test $tests
 ```
 
-Read [the release evidence map](apps/RELEASE_MAP_2026-12-05.md) and [the app status ledger](apps/STATUS.md) for verified deployments, test coverage, limitations, and publication holds.
+Read [the release evidence map](apps/RELEASE_MAP_2026-12-05.md) and [the app status ledger](apps/STATUS.md) for verified deployments, test coverage, security-hardening changes, limitations, and publication holds.
 
 ## Safety and privacy
 

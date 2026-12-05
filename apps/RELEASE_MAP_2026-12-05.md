@@ -2,12 +2,12 @@
 
 **Review date:** 5 December 2026
 **Repository:** `jemueldaniel/danielcodes`
-**Working branch:** `feat/workform-agent-cockpit-v18-20261012`
+**Working branch:** `feat/workform-shared-ask-dark-20261205`
 **Classification:** development-branch evidence record; not a declaration that all ten applications are production complete.
 
 ## Hosting and production readback
 
-Read-only Cloudflare verification confirmed the personal account has the active `jemueldaniel.website` zone, and the production Worker Domain maps the apex hostname to `jemuel-daniel-portfolio`. No Worker was uploaded, changed, or deployed during this review.
+Cloudflare verification confirmed the personal account has the active `jemueldaniel.website` zone, and the production Worker Domain maps the apex hostname to `jemuel-daniel-portfolio`. No application Worker was uploaded, changed, or deployed during this review; Cloudflare zone-level transport, managed-WAF, and rate-limit settings were hardened separately and are recorded in the 5 December hardening follow-up below.
 
 Live HTTPS GET smoke checks returned HTTP 200 for:
 
@@ -57,8 +57,9 @@ The DanielWorks repository remains separate from DanielCodes. Public DanielWorks
 
 ## Test evidence from this working tree
 
-- **135/135** Node tests passed across the discovered `apps/**/*.test.mjs` suite.
-- **6/6** targeted V18 Agent tests passed.
+- Earlier checkpoint: **135/135** Node tests passed across the discovered `apps/**/*.test.mjs` suite.
+- **6/6** targeted V18 Agent tests passed at that checkpoint.
+- Latest expanded Node regression after the security-hardening tests: **142/142 PASS**; see the 5 December hardening follow-up below.
 - Coverage includes the original Agent V7 API contracts, Cloudflare guest-session/API contracts, Workflow/Knowledge persistence and isolation, Pay ledger contracts, Contract Engine tests, Social/Interface/Prism checks, Workbench checks, and public-site structural checks.
 - The full Node suite does not establish the blocked V18 Edge/D1 browser acceptance, native mobile-device acceptance, or production release readiness.
 
@@ -97,3 +98,14 @@ All 14 requested public routes returned HTTP 200: homepage, catalog, the ten app
 Native Microsoft Edge/Playwright acceptance passed **172/172** at 320, 390, 768 and 1440 CSS px over the local candidate versions of `/apps/live/`, `/apps/pay/`, `/resume/`, and `/cover-letter/`. The test checked the shared V9 lower-left Ask launcher, default-closed nonmodal popup, focus and Escape, original-color portrait pixel decode, dark-first theme, viewport fit and zero horizontal scroll. At 390px it additionally tested recruiter-topic NLP, a workflow save/run and Knowledge save/search using an in-memory SQLite D1-compatible Worker fixture, and a fictional Pay transfer plus idempotent replay. The local fixture is not production D1. The production Cloudflare Workers remain unchanged; Workflow/Knowledge and Pay publication holds remain in force.
 
 [executed on device: xlq (8633819c-ff4f-44f0-a467-a05503db33a9)]
+## 5 December 2026 — security hardening follow-up
+
+- Current working branch: `feat/workform-shared-ask-dark-20261205`; latest hardening commit is recorded in draft PR #18.
+- Latest full repository Node regression: **142/142 PASS**. The new cases verify API/page response security headers and prove oversized streamed bodies are cancelled after crossing the 10 KB byte limit. `node --check apps/cloud-live/worker.mjs` passed.
+- Full `npm audit --audit-level=low`: **0 known vulnerabilities**.
+- Local Microsoft Edge/Playwright acceptance of the shared Ask Daniel and dark-first candidate pages: **172/172 PASS** across 320, 390, 768, and 1440 CSS px. The Workflow/Knowledge journey used an in-memory SQLite D1-compatible fixture, not production D1.
+- Worker source changes (not deployed): streaming 10 KB request-body bound with cancellation; malformed Content-Length and invalid UTF-8 rejection; deny-by-default CSP and same-origin CORP plus restrictive Permissions Policy on JSON/API responses; same-origin form-action and upgrade-insecure-requests on page CSP.
+- Live Cloudflare zone changes: minimum TLS 1.2; Always Use HTTPS; HSTS max-age 15552000 seconds, apex only (no subdomain scope and no preload); the 44-rule Cloudflare Managed Free Ruleset executing in the managed-firewall phase; and one Free-plan rate-limit rule covering `/apps/api/` and `/api/chat/stream` at 50 requests per IP per 10 seconds with a 10-second mitigation timeout. The rate-limit counter includes Cloudflare colo ID, as required by the plan.
+- Live readback: HTTPS 200 for homepage, catalog, Workflow/Knowledge page, API health, and Agent; plain HTTP homepage returns 301 to HTTPS. API health reports database ready and real persistence.
+- No production application Worker version, Worker route, or D1 binding changed. The Worker code hardening remains source-only in open draft PR #18; prior Agent V18, enhanced Studio/Knowledge, Pay, Code Lab V19, and Project Workspace V11 publication holds remain in force.
+- Residual transport item: the zone's SSL mode remains `Full`; strict origin certificate validation was not changed because origin-certificate coverage was not independently established for all routed origins. Do not switch to Full (strict) until every applicable origin certificate is verified.
