@@ -43,4 +43,38 @@ test('run replay remains idempotent after workflow revision and rejects another 
  assert.equal(conflict.json.error,'OPERATION_CONFLICT');
 });
 
-[executed on device: xlq (8633819c-ff4f-44f0-a467-a05503db33a9)]
+
+test('HTML and JSON responses ship strict same-origin security headers',async()=>{
+ const e=env();
+ const html=await handler.fetch(req('/apps/live/'),e);
+ assert.equal(html.status,200);
+ const htmlPolicy=html.headers.get('content-security-policy')||'';
+ assert.match(htmlPolicy,/default-src 'self'/);
+ assert.match(htmlPolicy,/form-action 'self'/);
+ assert.match(htmlPolicy,/frame-ancestors 'none'/);
+ assert.equal(html.headers.get('x-content-type-options'),'nosniff');
+ const api=await handler.fetch(req('/apps/api/health'),e);
+ const apiPolicy=api.headers.get('content-security-policy')||'';
+ assert.match(apiPolicy,/default-src 'none'/);
+ assert.equal(api.headers.get('cross-origin-resource-policy'),'same-origin');
+ assert.equal(api.headers.get('permissions-policy'),'camera=(), microphone=(), geolocation=()');
+ assert.equal(api.headers.get('cache-control'),'no-store');
+});
+
+test('request body reader stops at 10 KB without trusting Content-Length',async()=>{
+ const e=env(),g=await guest(e);let cancelled=false;
+ const stream=new ReadableStream({
+  start(controller){controller.enqueue(new Uint8Array(6000));controller.enqueue(new Uint8Array(6000));},
+  cancel(){cancelled=true;}
+ });
+ const request=new Request(BASE+'/apps/api/workflows',{
+  method:'POST',
+  headers:{'content-type':'application/json','origin':BASE,'x-workform-csrf':'1','cookie':g.cookie},
+  body:stream,
+  duplex:'half'
+ });
+ const response=await handler.fetch(request,e);
+ assert.equal(response.status,413);
+ assert.equal((await response.json()).error,'BODY_TOO_LARGE');
+ assert.equal(cancelled,true);
+});
