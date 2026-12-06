@@ -90,3 +90,16 @@ Still open: reconcile the complete historical original source; independently qua
 - Live Cloudflare zone hardening: minimum TLS 1.2, Always Use HTTPS, six-month HSTS for the apex only (no subdomain or preload scope), the 44-rule Cloudflare Managed Free Ruleset executing in the managed-firewall phase, and one Free-plan rate-limit rule covering `/apps/api/` and `/api/chat/stream` at 50 requests per IP per 10 seconds with a 10-second block.
 - Public HTTPS route checks returned 200 for the homepage, app catalog, Workflow/Knowledge page, API health, and Agent. HTTP homepage redirects to HTTPS. The API health response reports database ready and real persistence.
 - No production application Worker version, Worker route, or D1 binding was changed. Worker source hardening is in the open, draft GitHub PR #18 and is not live. Existing application publication holds remain in force.
+
+
+## December 6, 2026 — narrow live résumé and cover-letter release
+
+This supersedes the earlier source-only status for these two document routes only.
+
+- Updated `/resume/` and `/cover-letter/` through the existing `jemuel-daniel-portfolio` Cloudflare Worker. Only the `RESUME_HTML` and `COVER_LETTER_HTML` constants were replaced with the reviewed public HTML sources.
+- Worker version 18: `64579cb4-7e55-4526-a8fb-6cd4c5a0667b`; deployment `1fc2be3a-8ca9-4af4-91e2-ccbb84084ae5`, **100% traffic**. Existing AI binding, compatibility date, PDF assets, API handlers, hostname mappings, homepage and catalog Worker routes were preserved.
+- Live Microsoft Edge acceptance: **79/79** assertions at 320, 390, 768 and 1440 CSS px. Both document pages returned HTTP 200, defaulted dark, had no horizontal overflow or uncaught page errors, loaded the portrait in natural color, and passed Ask Daniel nonmodal open/Escape-close checks. Both PDF endpoints returned HTTP 200 with `application/pdf`.
+- The homepage, catalog, live studio, Agent and API-health routes returned HTTP 200 after deployment.
+- Branch source repair is published at PR #18 head `97660037d51fe9037b11c19e804b883404270f0f`. Full Node regression: **142/142 PASS**; local Edge suite: **172/172 PASS**.
+
+This was a narrow document-page release, **not** a complete Workform application release. Workflow/Knowledge and Pay presentation holds, Agent V18, Code Lab V19, and Project Workspace V11 remain unpublished. PR #18 remains draft and unmerged.
