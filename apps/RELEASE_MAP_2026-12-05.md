@@ -3,7 +3,7 @@
 **Review date:** 6 December 2026
 **Repository:** `jemueldaniel/danielcodes`
 **Working branch:** `feat/workform-shared-ask-dark-20261205`
-**Reviewed source baseline before this documentation-only update:** `fa66c2d3597ae67ee0302cabde9cdaf4f36a9880`
+**Latest implementation commit:** `08213f849c2d331cb6792089c24601856b2a1c03` (`Fix visible homepage recruiter app navigator`)
 **Classification:** development-branch evidence record; not a declaration that all ten applications are production complete.
 
 ## December 6 current production readback — authoritative
@@ -11,12 +11,12 @@
 This section supersedes older hosting/version statements below for the current deployment snapshot. The older entries are retained as historical audit records.
 
 ### GitHub source state
-- At audit start, PR #18 was open, draft, unmerged; no submitted reviews or review threads were returned at that checkpoint.
-- PR #17 was open, draft, unmerged; it contains the Agent V18 source-only handoff.
-- PR #18 has no reported commit status checks at this checkpoint. A draft and a mergeable flag do not constitute approval or release qualification.
+- PR #18 is open, draft, and unmerged at latest readback; its head is `08213f849c2d331cb6792089c24601856b2a1c03`. GitHub reports `mergeable: false`; do not merge without resolving the repository's review/merge state.
+- PR #17 remains open, draft, and unmerged; it contains the Agent V18 source-only handoff.
+- PR #18 has no reported commit status checks at the latest status readback. A draft and a mergeability flag do not constitute approval or release qualification.
 
 ### Current route and Worker readback
-- `/` and `/apps/`: `jemuel-workform-prism-v2`, version `6be3f9ec-81b5-448d-b7b2-f43069432b6d`.
+- `/` and `/apps/`: `jemuel-workform-prism-v2`, version 14 `2bbc7d66-a1da-413c-b7fd-4d9c4eef65b2`, deployment `23c8239c-edd1-4e20-9c70-b444e26e3161`, 100% traffic. Compatibility date `2026-10-11`, standard usage model and empty bindings are preserved. The homepage navigator is now injected into visible main content before the app showcase, and its evidence cards render in a dedicated one-card result region.
 - `/apps/api/*` and `/apps/live/*`: `jemuel-workform-live-v1`, version `8956c2b0-8928-40b0-b1fe-d262ac9f6269`, retaining D1 database binding `542fad73-d389-4f0d-944d-80c218e5795f`.
 - `/apps/agent/*`: `jemuel-workform-agent-public`, version `e8366845-3021-4716-aa74-b1cebebc56b9` (V7 remains public).
 - `/apps/workbench/*`: `jemuel-workform-developer-workbench`, version `55d70174-58a1-4def-b2f9-a21cee892dda`.
@@ -26,10 +26,11 @@ This section supersedes older hosting/version statements below for the current d
 - Résumé and cover-letter fallback: `jemuel-daniel-portfolio`, version 18 `64579cb4-7e55-4526-a8fb-6cd4c5a0667b`, deployment `1fc2be3a-8ca9-4af4-91e2-ccbb84084ae5`, 100% traffic. The `AI` binding and compatibility date `2026-10-06` remain intact.
 
 ### Current verification
-- The full Node test run executed **29 test files** and passed **142/142**.
-- A fresh live HTTP smoke run returned **15/15 HTTP 200** for the homepage, catalog, ten app destinations, résumé, cover letter, and API health.
-- A fresh Microsoft Edge run checked homepage/catalog at 320, 390, 768, and 1440 CSS px. **8/8** Ask Daniel interactions passed: launcher visible and fixed near lower-left; popup open; focus received; `aria-modal="false"`; no horizontal overflow; Escape close; full-color portrait loaded at 640px with no CSS filter; no page errors.
-- Expanded Edge route/viewport sweep: **56/56** views (14 HTML routes × four widths) returned HTTP 200, with no horizontal overflow, uncaught page errors, or `aria-modal="true"` surfaces. The shared Ask Daniel script/launcher is present on **12/14** route templates; it is absent on `/apps/live/` and `/apps/pay/` at all tested widths. Both presentation releases remain held; these public-route gaps remain open rather than being routed around.
+- Full Node regression executed **29 test files** and passed **143/143**.
+- The updated recruiter navigator Edge test passed **107/107** at 320, 390, 768 and 1440 CSS px. It covers all ten app options, truthful Pay and Contract limitations, source/destination links, result-card replacement, and Ask Daniel's shared nonmodal open/focus/Escape behavior.
+- Live production homepage acceptance passed **117/117** checks across 320, 360, 390, 430, 768, 1024, 1280, 1440 and 1920 CSS px. The navigator is in visible main content; selection results are visible, focused and replace previous cards; the page has no horizontal overflow; Ask Daniel and the natural-color 640px portrait work.
+- Live production smoke returned **14/14 HTTP 200** for homepage, catalog, ten app routes, résumé and cover letter; `/apps/api/health` separately returned HTTP 200.
+- Post-deployment route acceptance passed **56/56** Edge views (14 HTML routes × 320, 390, 768 and 1440 CSS px), with no horizontal overflow, JavaScript page errors or blocking modal markers. Shared Ask Daniel remains present on **12/14** templates and absent on held `/apps/live/` and `/apps/pay/`; those public-route gaps remain open and were not bypassed.
 - The December 6 résumé/cover-letter release separately passed **79/79** documented production Edge assertions at four viewport widths, including both PDF endpoints. That release changed only the two document HTML constants in the portfolio Worker.
 
 ### Publication holds and claims boundary
@@ -41,7 +42,7 @@ This section supersedes older hosting/version statements below for the current d
 - The independent security scanner previously denied access. Local Node and browser checks do not amount to a full penetration test. SSL mode remains Full until all routed origin certificates are independently validated.
 - The scheduler cannot support hourly recurrence; the saved hourly task remains paused.
 
-No production Worker, route, D1 binding, application data, or DNS mapping was changed during this read-only deployment audit and documentation reconciliation.
+The December 6 homepage navigator release changed only the existing Prism Worker module and did not change Worker routes, D1 bindings, application data, DNS, the portfolio/document Worker, or any independently managed app Worker. The two held page templates remain unchanged.
 
 ---
 
@@ -161,3 +162,14 @@ This addendum supersedes the December 5 document-route and Worker-version status
 - Source branch PR #18 now points to `97660037d51fe9037b11c19e804b883404270f0f`. Repaired source passes **142/142** Node tests and **172/172** local Edge assertions.
 
 **Not included in this release:** `/apps/live/` and `/apps/pay/` presentation updates, Agent V18, Code Lab V19, and Project Workspace V11 remain under their recorded publication holds. This addendum does not change those holds or imply ten production-complete apps. PR #18 remains draft and unmerged.
+
+## December 6, 2026 — homepage recruiter navigator release
+
+- Production Worker `jemuel-workform-prism-v2` version **14** (`2bbc7d66-a1da-413c-b7fd-4d9c4eef65b2`) is deployed at **100%** under deployment `23c8239c-edd1-4e20-9c70-b444e26e3161`.
+- The exact production source was first downloaded and reconciled. Only the reviewed homepage navigator CSS/markup/script and `workformHiringHome` insertion helper were changed. The resulting module matched the tested local source byte-for-byte after line-ending normalization (225,500 bytes; SHA-256 `9a65861f567078669d042cf9fb1b4d1a44650a5fcebd706d09ea76b2da0a2400`).
+- The navigator now renders inside visible homepage main content before the app showcase. Its results render in a dedicated visible container, are focused after selection, and replace the previous result card. The shared first-party Ask Daniel popup remains nonmodal.
+- Version metadata readback confirms compatibility date `2026-10-11`, standard usage model, and no bindings. The existing `/` and `/apps/` routes still point to this Prism Worker. All independent app Worker routes and versions, the D1 binding, document Worker, and DNS/zone routes remain unchanged.
+- Source/test commit: `08213f849c2d331cb6792089c24601856b2a1c03` on PR #18. Full Node suite **143/143 PASS**; recruiter Edge test **107/107 PASS**; production homepage navigator **117/117 PASS** across nine widths.
+- Live acceptance after deployment: **14/14 HTTP 200** route smoke and **56/56** Edge route/viewport views across 14 HTML routes and four widths. No horizontal overflow, modal overlays, or uncaught browser errors were found. The shared Ask Daniel launcher is present on 12/14 templates; `/apps/live/` and `/apps/pay/` remain absent under their documented publication holds.
+
+This is a narrow recruiter-navigation and visible-results fix, not a full portfolio rebuild or a declaration that all ten apps are production-complete.
