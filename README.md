@@ -38,5 +38,3 @@ Read [the release evidence map](apps/RELEASE_MAP_2026-12-05.md) and [the app sta
 The public portfolio assistant is limited to public portfolio material. Private job-search records, employer correspondence, credentials, customer data, and private Caster/company IP do not belong in the public retrieval corpus.
 
 Daniel Coins are fictional, non-redeemable, and have no monetary value. A local preview or deterministic demo must never be described as a real payment, wallet, chain, or human social network.
-
-[executed on device: xlq (8633819c-ff4f-44f0-a467-a05503db33a9)]

@@ -81,7 +81,6 @@ Still open: reconcile the complete historical original source; independently qua
 
 - **Local native Microsoft Edge acceptance:** `apps/tests/shared-ask-route.browser.cjs` passed **172/172** assertions at 320, 390, 768 and 1440 CSS px across `/apps/live/`, `/apps/pay/`, `/resume/`, and `/cover-letter/`. It checked dark-first theme, one same-origin V9 launcher, closed-by-default/nonmodal popup, focus/Escape, full-color portrait decode, popup viewport fit, no horizontal scroll, recruiter-topic Ask response, in-memory D1 fixture workflow save/run and Knowledge save/search, and fictional Pay transfer/replay. The D1 journey used a local in-memory SQLite-backed Worker fixture, not production data. This is source/browser evidence only; it does not remove the Studio/Pay Cloudflare publication holds.
 
-[executed on device: xlq (8633819c-ff4f-44f0-a467-a05503db33a9)]
 ## 5 December 2026 — security hardening follow-up
 
 - Latest full repository Node regression: **142/142 PASS** after adding Worker security-header and bounded-stream-body regression tests. `node --check apps/cloud-live/worker.mjs` passed.

@@ -56,5 +56,3 @@ test('all shared Ask Daniel script inclusions remain same-origin and avoid modal
     for(const marker of ['aria-modal="true"','<dialog','backdrop']) assert.equal(html.includes(marker),false);
   }
 });
-
-[executed on device: xlq (8633819c-ff4f-44f0-a467-a05503db33a9)]

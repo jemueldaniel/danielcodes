@@ -97,7 +97,6 @@ All 14 requested public routes returned HTTP 200: homepage, catalog, the ten app
 
 Native Microsoft Edge/Playwright acceptance passed **172/172** at 320, 390, 768 and 1440 CSS px over the local candidate versions of `/apps/live/`, `/apps/pay/`, `/resume/`, and `/cover-letter/`. The test checked the shared V9 lower-left Ask launcher, default-closed nonmodal popup, focus and Escape, original-color portrait pixel decode, dark-first theme, viewport fit and zero horizontal scroll. At 390px it additionally tested recruiter-topic NLP, a workflow save/run and Knowledge save/search using an in-memory SQLite D1-compatible Worker fixture, and a fictional Pay transfer plus idempotent replay. The local fixture is not production D1. The production Cloudflare Workers remain unchanged; Workflow/Knowledge and Pay publication holds remain in force.
 
-[executed on device: xlq (8633819c-ff4f-44f0-a467-a05503db33a9)]
 ## 5 December 2026 — security hardening follow-up
 
 - Current working branch: `feat/workform-shared-ask-dark-20261205`; latest hardening commit is recorded in draft PR #18.

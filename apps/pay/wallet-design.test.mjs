@@ -38,5 +38,3 @@ test('wallet retains original bounded fictional transfer engine and disclosure',
  const imported=module.replace(/^import \{[^}]+\} from '\.\/ledger\.mjs';/m,'');
  assert.doesNotThrow(()=>new Function(imported));
 });
-
-[executed on device: xlq (8633819c-ff4f-44f0-a467-a05503db33a9)]
