@@ -121,6 +121,6 @@ test('recruiter source links pin the currently deployed Microapps V2 and Workben
   const workbench = 'https://github.com/jemueldaniel/danielcodes/blob/b354410fe1e1cc7d74e93ccc73c431db2d3acff1/apps/workbench/worker.mjs';
   assert.equal(html.split(microapps).length - 1, 4, 'Social, Code, Interface, and Project point to the exact live Microapps V2 source');
   assert.equal(html.split(workbench).length - 1, 1, 'Developer Workbench points to the exact live V9 source commit');
-  assert.doesNotMatch(html, /feat\\/workform-visual-inspectors-v5-20261012\\/apps\\/prism\\/microapps-worker\\.mjs/);
-  assert.doesNotMatch(html, /feat\\/daniel-api-workbench-20261011\\/apps\\/workbench\\/worker\\.mjs/);
+  assert.equal(html.includes('feat/workform-visual-inspectors-v5-20261012/apps/prism/microapps-worker.mjs'), false);
+  assert.equal(html.includes('feat/daniel-api-workbench-20261011/apps/workbench/worker.mjs'), false);
 });
