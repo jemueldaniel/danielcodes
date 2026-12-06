@@ -1,6 +1,47 @@
 # Workform Engineering Apps — Evidence Ledger
 
-As of 11 October 2026. This is a **development branch**, not the public `jemueldaniel.website` release.
+## Current authoritative snapshot — 6 December 2026
+
+This is the current source, hosting, and release snapshot. It supersedes conflicting status statements in the older chronological notes below. Historical entries are retained for provenance; use the newest explicitly dated addendum for each release scope.
+
+**Source control**
+- Repository: `jemueldaniel/danielcodes`
+- Working branch: `feat/workform-shared-ask-dark-20261205`
+- Reviewed source baseline before this documentation-only update: `fa66c2d3597ae67ee0302cabde9cdaf4f36a9880`.
+- At audit start, PR #18 was open, draft, unmerged; PR #17 (Agent V18 source-only) was also open, draft, and unmerged.
+- The working tree was clean when this audit began. This pass changes only the release/status documentation; no changes to `main` or other project repositories were made.
+
+**Current test evidence**
+- Full repository Node regression: **142/142 PASS** across 29 `*.test.mjs` files on the authorized Windows workstation.
+- Current production HTTP smoke: **15/15** requested endpoints returned HTTP 200 (homepage, catalog, the ten app destinations, résumé, cover letter, and API health).
+- Fresh Microsoft Edge production checks: homepage and catalog at **320, 390, 768, and 1440 CSS px**; **8/8** Ask Daniel launcher interactions passed. The launcher is a visible 62–66px circular button fixed near the lower-left corner; the popup opens, receives focus, is explicitly nonmodal, fits without horizontal overflow, and closes with Escape. Portrait image decoded at 640px width with `filter: none`; no browser page errors were observed.
+- The 142 Node tests are source-level regression evidence, not a penetration test or proof that every feature on all ten apps is production-complete.
+
+**Current production serving topology (Cloudflare readback)**
+- `/` and `/apps/` → `jemuel-workform-prism-v2`, version `6be3f9ec-81b5-448d-b7b2-f43069432b6d`.
+- `/apps/api/*` and `/apps/live/*` → `jemuel-workform-live-v1`, version `8956c2b0-8928-40b0-b1fe-d262ac9f6269`, with the existing D1 binding.
+- `/apps/agent/*` → `jemuel-workform-agent-public`, version `e8366845-3021-4716-aa74-b1cebebc56b9` (public Agent V7).
+- `/apps/workbench/*` → `jemuel-workform-developer-workbench`, version `55d70174-58a1-4def-b2f9-a21cee892dda`.
+- `/apps/contract/*`, `/apps/social/*`, `/apps/code/*`, `/apps/project/*`, and `/apps/interface/*` → `jemuel-workform-microapps-v2`, version `251276bb-495c-4af2-8fc3-0af224b818f7`.
+- `/apps/evidence/*` → `jemuel-workform-evidence-mono-v3`, version `c32a3a83-5694-43b4-b1ab-a28405a8d95d`.
+- The generic `/apps/*` fallback remains `jemuel-workform-showcase-preview`, version `c463b44a-f501-4348-8660-39fc1ba005ec`; do not mistake this fallback for a separate Pay production service.
+- The résumé and cover-letter custom-domain fallback is served by `jemuel-daniel-portfolio`, version 18 `64579cb4-7e55-4526-a8fb-6cd4c5a0667b`, deployment `1fc2be3a-8ca9-4af4-91e2-ccbb84084ae5`, **100% traffic**. Existing `AI` binding and compatibility date `2026-10-06` are preserved.
+
+**Publication holds — still active**
+- Enhanced Workflow/Knowledge presentation: held; current guest API/service remains live.
+- Enhanced Daniel Pay presentation: held; current Pay demo remains fictional and must not be described as money, wallet funds, a token, or real payments.
+- Agent V18: source-only in PR #17; public V7 remains deployed. The prior blocked Edge/D1 qualification must not be retried or bypassed.
+- Code Lab V19 and Project Workspace V11: held; existing bounded/local previews remain under their current scope.
+- These holds must not be evaded by changing tools, accounts, routes, hosts, or deployment targets.
+
+**Security and automation limits**
+- The independent Daybreak security scan previously returned an access denial. Node/browser checks do not substitute for an independent penetration test; do not route around the denial.
+- Cloudflare transport/WAF/rate-limit controls are documented in the dated hardening entries below. SSL mode remains Full until every routed origin certificate is independently verified; do not change it to Full (strict) speculatively.
+- The saved hourly build task is paused because the scheduler does not support hourly recurrence. Do not report it as enabled or imply background execution.
+
+**Reading the historical ledger:** older entries below describe what was known at the time and may be superseded by later dated records. The December 6 document-page addendum is authoritative only for résumé/cover-letter deployment; it does not remove the application holds or establish ten production-complete apps.
+
+---
 
 ## Verified in this branch
 

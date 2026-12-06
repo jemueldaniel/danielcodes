@@ -1,11 +1,50 @@
 # Workform — Release Evidence Map
 
-**Review date:** 5 December 2026
+**Review date:** 6 December 2026
 **Repository:** `jemueldaniel/danielcodes`
 **Working branch:** `feat/workform-shared-ask-dark-20261205`
+**Reviewed source baseline before this documentation-only update:** `fa66c2d3597ae67ee0302cabde9cdaf4f36a9880`
 **Classification:** development-branch evidence record; not a declaration that all ten applications are production complete.
 
-## Hosting and production readback
+## December 6 current production readback — authoritative
+
+This section supersedes older hosting/version statements below for the current deployment snapshot. The older entries are retained as historical audit records.
+
+### GitHub source state
+- At audit start, PR #18 was open, draft, unmerged; no submitted reviews or review threads were returned at that checkpoint.
+- PR #17 was open, draft, unmerged; it contains the Agent V18 source-only handoff.
+- PR #18 has no reported commit status checks at this checkpoint. A draft and a mergeable flag do not constitute approval or release qualification.
+
+### Current route and Worker readback
+- `/` and `/apps/`: `jemuel-workform-prism-v2`, version `6be3f9ec-81b5-448d-b7b2-f43069432b6d`.
+- `/apps/api/*` and `/apps/live/*`: `jemuel-workform-live-v1`, version `8956c2b0-8928-40b0-b1fe-d262ac9f6269`, retaining D1 database binding `542fad73-d389-4f0d-944d-80c218e5795f`.
+- `/apps/agent/*`: `jemuel-workform-agent-public`, version `e8366845-3021-4716-aa74-b1cebebc56b9` (V7 remains public).
+- `/apps/workbench/*`: `jemuel-workform-developer-workbench`, version `55d70174-58a1-4def-b2f9-a21cee892dda`.
+- `/apps/contract/*`, `/apps/social/*`, `/apps/code/*`, `/apps/project/*`, and `/apps/interface/*`: `jemuel-workform-microapps-v2`, version `251276bb-495c-4af2-8fc3-0af224b818f7`.
+- `/apps/evidence/*`: `jemuel-workform-evidence-mono-v3`, version `c32a3a83-5694-43b4-b1ab-a28405a8d95d`.
+- Generic `/apps/*` fallback: `jemuel-workform-showcase-preview`, version `c463b44a-f501-4348-8660-39fc1ba005ec`. The current route table does not expose a separate Pay Worker route.
+- Résumé and cover-letter fallback: `jemuel-daniel-portfolio`, version 18 `64579cb4-7e55-4526-a8fb-6cd4c5a0667b`, deployment `1fc2be3a-8ca9-4af4-91e2-ccbb84084ae5`, 100% traffic. The `AI` binding and compatibility date `2026-10-06` remain intact.
+
+### Current verification
+- The full Node test run executed **29 test files** and passed **142/142**.
+- A fresh live HTTP smoke run returned **15/15 HTTP 200** for the homepage, catalog, ten app destinations, résumé, cover letter, and API health.
+- A fresh Microsoft Edge run checked homepage/catalog at 320, 390, 768, and 1440 CSS px. **8/8** Ask Daniel interactions passed: launcher visible and fixed near lower-left; popup open; focus received; `aria-modal="false"`; no horizontal overflow; Escape close; full-color portrait loaded at 640px with no CSS filter; no page errors.
+- The December 6 résumé/cover-letter release separately passed **79/79** documented production Edge assertions at four viewport widths, including both PDF endpoints. That release changed only the two document HTML constants in the portfolio Worker.
+
+### Publication holds and claims boundary
+- Enhanced Workflow/Knowledge presentation and enhanced Pay presentation remain held.
+- Agent V18 remains source-only in PR #17; public Agent V7 remains deployed. Do not retry or bypass the denied Edge/D1 qualification.
+- Code Lab V19 and Project Workspace V11 remain held.
+- The ten applications are a mixed ecosystem of server-backed services, independently routed Workers, and browser-local or synthetic demos. Do not call all ten production-complete.
+- Daniel Coins are fictional, non-monetary demo units. Workbench is an HTTP/JSON inspector, not a packaged SDK/MCP product.
+- The independent security scanner previously denied access. Local Node and browser checks do not amount to a full penetration test. SSL mode remains Full until all routed origin certificates are independently validated.
+- The scheduler cannot support hourly recurrence; the saved hourly task remains paused.
+
+No production Worker, route, D1 binding, application data, or DNS mapping was changed during this read-only deployment audit and documentation reconciliation.
+
+---
+
+## Historical hosting and production readback — 5 December 2026
 
 Cloudflare verification confirmed the personal account has the active `jemueldaniel.website` zone, and the production Worker Domain maps the apex hostname to `jemuel-daniel-portfolio`. No application Worker was uploaded, changed, or deployed during this review; Cloudflare zone-level transport, managed-WAF, and rate-limit settings were hardened separately and are recorded in the 5 December hardening follow-up below.
 
