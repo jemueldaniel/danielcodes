@@ -46,6 +46,9 @@ jobs:
             esac
           done < <(find apps -type f -print0 | sort -z)
 
+      - name: Verify generated Cloudflare modules
+        run: node apps/cloud-live/build-pages.mjs --check
+
       - name: Run complete Node regression suite
         shell: bash
         run: |
