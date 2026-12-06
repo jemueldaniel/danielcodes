@@ -1,0 +1,57 @@
+name: Workform Node regression
+
+on:
+  push:
+    paths:
+      - "apps/**"
+      - ".github/workflows/workform-node-regression.yml"
+  pull_request:
+    paths:
+      - "apps/**"
+      - ".github/workflows/workform-node-regression.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: workform-node-regression-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  node-regression:
+    name: Node source regression
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 22
+          package-manager-cache: false
+
+      - name: Install pinned offline EVM dependencies
+        run: npm ci --prefix apps/contract-engine
+
+      - name: Check application module syntax
+        shell: bash
+        run: |
+          set -euo pipefail
+          while IFS= read -r -d '' file; do
+            node --check "$file"
+          done < <(find apps -type f \\( -name '*.mjs' -o -name '*.cjs' \\) -print0 | sort -z)
+
+      - name: Run complete Node regression suite
+        shell: bash
+        run: |
+          set -euo pipefail
+          mapfile -d '' tests < <(find apps -type f -name '*.test.mjs' -print0 | sort -z)
+          if [ "${#tests[@]}" -eq 0 ]; then
+            echo "No Node regression tests were discovered." >&2
+            exit 1
+          fi
+          printf 'Discovered %s Node test files.\n' "${#tests[@]}"
+          node --test "${tests[@]}"
