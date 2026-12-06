@@ -186,3 +186,7 @@ This is a new read-only evidence pass against the current branch and live produc
 - TLS/HTTPS/HSTS and SSL mode read back unchanged from the previously documented controls. The D1 and AI bindings and compatibility dates were preserved.
 
 No Worker was uploaded or deployed, no route or binding was changed, and no production data was modified. All application publication holds remain active. The only repository changes in this verification pass are these release-document corrections and evidence updates.
+
+### GitHub PR metadata refresh after this evidence update
+- After publishing the two documentation-only commits, GitHub's latest PR #18 readback reported head `1a65a665eff8f02d49a94e15f6496eeb9188f1bd`, still open and draft, and `mergeable: false`. The earlier immediately pre-update readback had reported `mergeable: true`; the value changed after the branch update and is recorded here rather than assuming a stable merge state.
+- The latest review list remains **0 submitted reviews**, and the latest combined commit-status readback remains **0 reported statuses**. Keep PR #18 draft and unmerged; do not try to merge while GitHub reports it non-mergeable.
