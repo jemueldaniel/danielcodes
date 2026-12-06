@@ -7,23 +7,25 @@ This is the current source, hosting, and release snapshot. It supersedes conflic
 **Source control**
 - Repository: `jemueldaniel/danielcodes`
 - Working branch: `feat/workform-shared-ask-dark-20261205`
-- Latest implementation commit: `08213f849c2d331cb6792089c24601856b2a1c03` (`Fix visible homepage recruiter app navigator`).
-- PR #18 remains open, draft, and unmerged. Immediately before this documentation refresh, GitHub reported its head as `255bf19747938f5172119ad95c44e071498c8ac1`, `mergeable: true`, zero submitted reviews, and no commit status checks. This refresh is documentation-only and stays on the same feature branch. PR #17 (Agent V18 source-only) remains open, draft, and unmerged.
-- Immediately before this documentation-only refresh, the authorized Windows worktree was clean and at PR #18 head `255bf19747938f5172119ad95c44e071498c8ac1`; its parent implementation commit is `08213f849c2d331cb6792089c24601856b2a1c03`. No changes to `main` or other project repositories were made.
+- Latest PR #18 source commit: `b354410fe1e1cc7d74e93ccc73c431db2d3acff1` (`fix(workbench): retain confirmed responses during pending requests`).
+- PR #18 remains open, draft, and unmerged at head `b354410fe1e1cc7d74e93ccc73c431db2d3acff1`; current GitHub readback reports `mergeable: true`, zero submitted reviews, and zero combined commit statuses. PR #17 (Agent V18 source-only) remains open, draft, and unmerged.
+- The registered Windows workstation `xlq` was offline at this re-verification, so its local checkout/cleanliness is not asserted after the latest PR commit. This session used the authorized personal GitHub and Cloudflare connections; no changes to `main` or other project repositories were made.
 
 **Current test evidence**
-- Full repository Node regression: **143/143 PASS** across 29 `*.test.mjs` files on the authorized Windows workstation.
+- Earlier full repository Node regression: **143/143 PASS** across 29 `*.test.mjs` files. The later Workbench V9 source-increment record reports Workbench tests **5/5** and full Workform Node regression **146/146 across 30 files**; those Node tests were not rerun in this re-verification because the registered Windows workstation was offline.
 - Updated recruiter navigator Microsoft Edge journey: **107/107 PASS** at 320, 390, 768 and 1440 CSS px. It verifies all ten app options, accurate Pay/Contract disclosures, one visible evidence card at a time, source/destination links, shared Ask Daniel nonmodal open/focus/Escape, no overflow and no browser page errors.
 - Live production homepage navigator: **117/117 PASS** across 320, 360, 390, 430, 768, 1024, 1280, 1440 and 1920 CSS px. The navigator and select are visible inside the page's main content, all ten options render, selected evidence is visible and replaces the prior result, Ask Daniel works, and the portrait decodes in natural color.
 - Live production route acceptance after Prism v14: **14/14 HTTP 200** for the homepage, catalog, ten app destinations, résumé and cover letter; API health was also independently checked HTTP 200. The Edge route sweep passed **56/56** views (14 HTML routes × 320, 390, 768 and 1440 CSS px), with no overflow, page exceptions or blocking modal surfaces.
 - The shared Ask Daniel script/launcher is present on **12/14** public route templates. It remains absent from `/apps/live/` and `/apps/pay/`, both under explicit presentation publication holds. No alternative Worker, route or host was used to bypass those holds.
-- These Node/browser results are engineering regression and UI acceptance evidence, not a penetration test or proof that every feature on all ten apps is production-complete.
+- Live Workbench V9 Cloudflare Browser Run / Playwright UI acceptance: **153/153 PASS** across 320, 360, 390, 430, 768, 1024, 1280, 1440 and 1920 CSS px, using synthetic DOM response fixtures (no production API/D1 mutations).
+- Live Workbench V9 guest D1 browser acceptance: **21/21 PASS** at 390 CSS px; actual guest session, workflow save/run, document import, search, evaluation, replay and readback. Temporary guest workspace cleanup returned HTTP 200 with `deleted:true`. Cloudflare Insights beacon was blocked by the existing CSP as expected; no application errors or failed application/API requests.
+- The Cloudflare Browser Run tests used managed Chromium/Playwright, not Microsoft Edge. They are UI and bounded guest-flow evidence, not a penetration test or proof that every feature on all ten apps is production-complete.
 
 **Current production serving topology (Cloudflare readback)**
 - `/` and `/apps/` → `jemuel-workform-prism-v2`, version 14 `2bbc7d66-a1da-413c-b7fd-4d9c4eef65b2`, deployment `23c8239c-edd1-4e20-9c70-b444e26e3161`, **100% traffic**. Compatibility date `2026-10-11`, standard usage model and empty bindings are preserved. This release makes the ten-app recruiter navigator visible in the homepage main content and moves its evidence output into a dedicated visible one-card result region.
 - `/apps/api/*` and `/apps/live/*` → `jemuel-workform-live-v1`, version `8956c2b0-8928-40b0-b1fe-d262ac9f6269`, with the existing D1 binding.
 - `/apps/agent/*` → `jemuel-workform-agent-public`, version `e8366845-3021-4716-aa74-b1cebebc56b9` (public Agent V7).
-- `/apps/workbench/*` → `jemuel-workform-developer-workbench`, version `55d70174-58a1-4def-b2f9-a21cee892dda`.
+- `/apps/workbench/*` → `jemuel-workform-developer-workbench`, Cloudflare Worker version **8** `866eff3d-8f38-49c4-a3e6-f044d2b3b134`, deployment `cdeed934-8154-4776-97a0-8b389fbf91de`, **100% traffic**. Exact active module Git blob `99a45fccf12925eff3217a1fa0b8a81ed70c12a1` matches PR #18 commit `b354410fe1e1cc7d74e93ccc73c431db2d3acff1`; compatibility date `2026-10-11`, standard usage model, and no bindings.
 - `/apps/contract/*`, `/apps/social/*`, `/apps/code/*`, `/apps/project/*`, and `/apps/interface/*` → `jemuel-workform-microapps-v2`, version `251276bb-495c-4af2-8fc3-0af224b818f7`.
 - `/apps/evidence/*` → `jemuel-workform-evidence-mono-v3`, version `c32a3a83-5694-43b4-b1ab-a28405a8d95d`.
 - The generic `/apps/*` fallback remains `jemuel-workform-showcase-preview`, version `c463b44a-f501-4348-8660-39fc1ba005ec`; do not mistake this fallback for a separate Pay production service.
@@ -196,3 +198,33 @@ All **14 zone Worker routes** were read back. All eight inventoried Workform/por
 ### GitHub PR metadata refresh after this evidence update
 - After publishing the two documentation-only commits, GitHub's latest PR #18 readback reported head `1a65a665eff8f02d49a94e15f6496eeb9188f1bd`, still open and draft, and `mergeable: false`. The earlier immediately pre-update readback had reported `mergeable: true`; the value changed after the branch update and is recorded here rather than assuming a stable merge state.
 - The latest review list remains **0 submitted reviews**, and the latest combined commit-status readback remains **0 reported statuses**. Keep PR #18 draft and unmerged; do not try to merge while GitHub reports it non-mergeable.
+
+## 6 December 2026 — Developer Workbench V9 production release and live acceptance
+
+This addendum supersedes the earlier V9 candidate statement above. At the earlier candidate checkpoint, V9 had not yet been uploaded; the subsequent Cloudflare readback now confirms the V9 source is the active production Workbench release.
+
+### Exact Cloudflare release readback
+- Public route: `https://jemueldaniel.website/apps/workbench/`; zone route remains `jemueldaniel.website/apps/workbench/*` → `jemuel-workform-developer-workbench`.
+- Cloudflare Worker release number **8** (this is the Worker version number, not the Workform UI version) is version ID `866eff3d-8f38-49c4-a3e6-f044d2b3b134`, deployed at **100% traffic** by deployment `cdeed934-8154-4776-97a0-8b389fbf91de` on `2026-12-06T03:32:24Z`.
+- Deployment annotations identify commit `b354410fe1e1cc7d74e93ccc73c431db2d3acff1` and message “Deploy Workbench V9 pending snapshot state correction”.
+- The downloaded live `worker.mjs` is **48,368 bytes** and its Git blob SHA-1 `99a45fccf12925eff3217a1fa0b8a81ed70c12a1` exactly matches the current public branch source. SHA-256: `241b419ed51e53d2e0556c00c9babdc030f28281ddea44fde1711e4727927168`.
+- Compatibility date `2026-10-11`, standard usage model, and empty Worker binding set remain unchanged. The Workbench Worker itself has no D1 binding; its approved same-origin API continues through the separate `jemuel-workform-live-v1` Worker and existing D1 binding.
+- Workers.dev and Preview URLs remain disabled; no temporary preview hostname, route, or alternate Worker was created.
+
+### Live browser acceptance — Cloudflare Browser Run / Playwright
+- **153/153 UI assertions passed** against the live Workbench route at **320, 360, 390, 430, 768, 1024, 1280, 1440, and 1920 CSS px**.
+- The test verified HTTP 200, the V9 script and accessible compare control, the initial disabled state, pending-request behavior, an observed two-response comparison, added/removed/changed JSON paths, operation/status labels, text-only rendering of an HTML-looking untrusted value, unconfirmed-transport reset, no horizontal overflow, and no page errors.
+- These UI fixtures were synthetic DOM responses. They did not call the production API or mutate D1.
+- The browser was Cloudflare Browser Run's managed Chromium with Playwright, not Microsoft Edge. The authorized Windows workstation was offline during this re-verification, so no new Edge result is claimed.
+
+### Live guest D1 acceptance
+- **21/21 checks passed** in a separate live browser run at 390 CSS px.
+- A fresh synthetic guest session performed workflow save, workflow run, document import, lexical search, evaluation, exact replay, saved-evaluation readback, and comparison of the two actual initial API responses (session and workflow save).
+- The temporary guest workspace was explicitly reset. The reset endpoint returned HTTP **200** with `deleted: true`; this is direct cleanup confirmation.
+- No real user/customer workspace or private corpus was used. No schema, binding, API route, or permanent application data was changed.
+- One Cloudflare Insights beacon request was blocked by the existing page CSP; it was treated as the expected analytics-policy behavior, not as an application/API failure. There were zero application page errors or failed application/API requests.
+
+### Scope and limitations
+- V9 is a read-only comparison of the two latest confirmed same-origin HTTP JSON responses. It adds no backend endpoint, persistence, external request, arbitrary URL capability, SDK, or protocol-level MCP implementation.
+- The source-branch verification record for this increment reports Workbench Node tests **5/5** and full Workform Node regression **146/146 across 30 files**. Those Node tests were not rerun in this browser-only re-verification.
+- This release is limited to the independently routed Developer Workbench. It does not change, approve, or release the held Workflow/Knowledge presentation, Pay presentation, Agent V18, Code Lab V19, or Project Workspace V11.
