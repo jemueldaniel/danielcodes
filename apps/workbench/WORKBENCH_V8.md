@@ -30,3 +30,33 @@ Adds a read-only response-to-response comparison to the existing same-origin Wor
 - The live D1 acceptance script was extended to assert V9 behavior using two real responses (guest session and workflow save), then continue run/import/search/evaluate/replay/readback and cleanup. It must only be run after the V9 Worker release is active. A pre-deployment run correctly failed fast at the unavailable control and confirmed its temporary guest workspace was deleted (`200`, `deleted:true`). The prior V8 live D1 acceptance remains **14/14 passed** before this V9 change; no V9 live-D1 acceptance is claimed yet.
 
 This is an incremental Workbench feature candidate, not an SDK/MCP implementation, not a change to the D1 API, and not a release of any held Studio/Pay/Agent/Code/Project application.
+
+## 6 December 2026 — Developer Workbench V9 production release and live acceptance
+
+This addendum supersedes the earlier V9 candidate statement above. At the earlier candidate checkpoint, V9 had not yet been uploaded; the subsequent Cloudflare readback now confirms the V9 source is the active production Workbench release.
+
+### Exact Cloudflare release readback
+- Public route: `https://jemueldaniel.website/apps/workbench/`; zone route remains `jemueldaniel.website/apps/workbench/*` → `jemuel-workform-developer-workbench`.
+- Cloudflare Worker release number **8** (this is the Worker version number, not the Workform UI version) is version ID `866eff3d-8f38-49c4-a3e6-f044d2b3b134`, deployed at **100% traffic** by deployment `cdeed934-8154-4776-97a0-8b389fbf91de` on `2026-12-06T03:32:24Z`.
+- Deployment annotations identify commit `b354410fe1e1cc7d74e93ccc73c431db2d3acff1` and message “Deploy Workbench V9 pending snapshot state correction”.
+- The downloaded live `worker.mjs` is **48,368 bytes** and its Git blob SHA-1 `99a45fccf12925eff3217a1fa0b8a81ed70c12a1` exactly matches the current public branch source. SHA-256: `241b419ed51e53d2e0556c00c9babdc030f28281ddea44fde1711e4727927168`.
+- Compatibility date `2026-10-11`, standard usage model, and empty Worker binding set remain unchanged. The Workbench Worker itself has no D1 binding; its approved same-origin API continues through the separate `jemuel-workform-live-v1` Worker and existing D1 binding.
+- Workers.dev and Preview URLs remain disabled; no temporary preview hostname, route, or alternate Worker was created.
+
+### Live browser acceptance — Cloudflare Browser Run / Playwright
+- **153/153 UI assertions passed** against the live Workbench route at **320, 360, 390, 430, 768, 1024, 1280, 1440, and 1920 CSS px**.
+- The test verified HTTP 200, the V9 script and accessible compare control, the initial disabled state, pending-request behavior, an observed two-response comparison, added/removed/changed JSON paths, operation/status labels, text-only rendering of an HTML-looking untrusted value, unconfirmed-transport reset, no horizontal overflow, and no page errors.
+- These UI fixtures were synthetic DOM responses. They did not call the production API or mutate D1.
+- The browser was Cloudflare Browser Run's managed Chromium with Playwright, not Microsoft Edge. The authorized Windows workstation was offline during this re-verification, so no new Edge result is claimed.
+
+### Live guest D1 acceptance
+- **21/21 checks passed** in a separate live browser run at 390 CSS px.
+- A fresh synthetic guest session performed workflow save, workflow run, document import, lexical search, evaluation, exact replay, saved-evaluation readback, and comparison of the two actual initial API responses (session and workflow save).
+- The temporary guest workspace was explicitly reset. The reset endpoint returned HTTP **200** with `deleted: true`; this is direct cleanup confirmation.
+- No real user/customer workspace or private corpus was used. No schema, binding, API route, or permanent application data was changed.
+- One Cloudflare Insights beacon request was blocked by the existing page CSP; it was treated as the expected analytics-policy behavior, not as an application/API failure. There were zero application page errors or failed application/API requests.
+
+### Scope and limitations
+- V9 is a read-only comparison of the two latest confirmed same-origin HTTP JSON responses. It adds no backend endpoint, persistence, external request, arbitrary URL capability, SDK, or protocol-level MCP implementation.
+- The source-branch verification record for this increment reports Workbench Node tests **5/5** and full Workform Node regression **146/146 across 30 files**. Those Node tests were not rerun in this browser-only re-verification.
+- This release is limited to the independently routed Developer Workbench. It does not change, approve, or release the held Workflow/Knowledge presentation, Pay presentation, Agent V18, Code Lab V19, or Project Workspace V11.
