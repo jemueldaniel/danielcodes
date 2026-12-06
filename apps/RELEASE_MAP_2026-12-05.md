@@ -108,3 +108,16 @@ Native Microsoft Edge/Playwright acceptance passed **172/172** at 320, 390, 768 
 - Live readback: HTTPS 200 for homepage, catalog, Workflow/Knowledge page, API health, and Agent; plain HTTP homepage returns 301 to HTTPS. API health reports database ready and real persistence.
 - No production application Worker version, Worker route, or D1 binding changed. The Worker code hardening remains source-only in open draft PR #18; prior Agent V18, enhanced Studio/Knowledge, Pay, Code Lab V19, and Project Workspace V11 publication holds remain in force.
 - Residual transport item: the zone's SSL mode remains `Full`; strict origin certificate validation was not changed because origin-certificate coverage was not independently established for all routed origins. Do not switch to Full (strict) until every applicable origin certificate is verified.
+
+
+## December 6, 2026 — live document-page deployment addendum
+
+This addendum supersedes the December 5 document-route and Worker-version status above for `/resume/` and `/cover-letter/` only.
+
+- The existing custom-domain fallback Worker `jemuel-daniel-portfolio` now serves version **18** (`64579cb4-7e55-4526-a8fb-6cd4c5a0667b`) at **100%**, deployment `1fc2be3a-8ca9-4af4-91e2-ccbb84084ae5`.
+- Exactly the `RESUME_HTML` and `COVER_LETTER_HTML` constants were updated from the reviewed repository sources. The existing `AI` binding, compatibility date `2026-10-06`, PDF base64 assets, API handlers and route map were preserved. No DNS, route or D1 binding was changed.
+- Live Microsoft Edge: **79/79** production assertions passed at 320, 390, 768 and 1440 CSS px: both pages HTTP 200, dark-first, no overflow, natural-color portrait, shared nonmodal Ask Daniel opens and closes with Escape, no page exceptions. Both PDF endpoints returned 200 with `application/pdf`.
+- Post-deployment smoke: `/`, `/apps/`, `/apps/live/`, `/apps/agent/`, and `/apps/api/health` all returned HTTP 200. The homepage/catalog continue to use the existing Prism Worker; the app/API routes remain on their existing Workers.
+- Source branch PR #18 now points to `97660037d51fe9037b11c19e804b883404270f0f`. Repaired source passes **142/142** Node tests and **172/172** local Edge assertions.
+
+**Not included in this release:** `/apps/live/` and `/apps/pay/` presentation updates, Agent V18, Code Lab V19, and Project Workspace V11 remain under their recorded publication holds. This addendum does not change those holds or imply ten production-complete apps. PR #18 remains draft and unmerged.
