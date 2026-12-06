@@ -44,3 +44,7 @@ Daniel Coins are fictional, non-redeemable, and have no monetary value. A local 
 The live [Developer Workbench](https://jemueldaniel.website/apps/workbench/) includes a bounded, read-only response comparison. It compares the two latest confirmed same-origin HTTP JSON responses, identifies added/removed/changed paths, and keeps only two snapshots in tab memory. It does not add an API endpoint, persistent storage, external request, arbitrary-URL access, packaged SDK, or protocol-level MCP.
 
 The current Worker release is Cloudflare version 8 at 100% traffic; exact deployment, source hashes, nine-width UI acceptance, live guest D1 journey, cleanup evidence, and limitations are recorded in [the Workbench release handoff](apps/workbench/WORKBENCH_V8.md) and [the app status ledger](apps/STATUS.md).
+
+## Repeatable source regression
+
+The Workform branch has a GitHub Actions Node regression workflow. It installs the pinned offline EVM dependencies, syntax-checks Workform modules, verifies the generated Workflow/Knowledge Worker modules against their editable sources, and runs all `apps/**/*.test.mjs` tests. The 6 December 2026 run passed **147/147** tests. See [the app status ledger](apps/STATUS.md) for the exact run, source checkpoint, and what this CI result does not verify.
