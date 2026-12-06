@@ -11,7 +11,7 @@
 This section supersedes older hosting/version statements below for the current deployment snapshot. The older entries are retained as historical audit records.
 
 ### GitHub source state
-- PR #18 is open, draft, and unmerged at latest readback; its head is `08213f849c2d331cb6792089c24601856b2a1c03`. GitHub reports `mergeable: false`; do not merge without resolving the repository's review/merge state.
+- PR #18 is open, draft, and unmerged. Immediately before this evidence refresh, its head was `255bf19747938f5172119ad95c44e071498c8ac1`; GitHub reported `mergeable: true`, zero submitted reviews, and no commit status checks. This update is documentation-only; keep the PR draft and do not merge as part of this verification.
 - PR #17 remains open, draft, and unmerged; it contains the Agent V18 source-only handoff.
 - PR #18 has no reported commit status checks at the latest status readback. A draft and a mergeability flag do not constitute approval or release qualification.
 
@@ -173,3 +173,16 @@ This addendum supersedes the December 5 document-route and Worker-version status
 - Live acceptance after deployment: **14/14 HTTP 200** route smoke and **56/56** Edge route/viewport views across 14 HTML routes and four widths. No horizontal overflow, modal overlays, or uncaught browser errors were found. The shared Ask Daniel launcher is present on 12/14 templates; `/apps/live/` and `/apps/pay/` remain absent under their documented publication holds.
 
 This is a narrow recruiter-navigation and visible-results fix, not a full portfolio rebuild or a declaration that all ten apps are production-complete.
+
+## 6 December 2026 — independent re-verification
+
+This is a new read-only evidence pass against the current branch and live production, not a new application release.
+
+- The complete Node regression was rerun from the clean Windows worktree: **143/143 passed across 29 test files**.
+- The homepage navigator Microsoft Edge test was run against the live HTTPS origin: **107/107 passed** across 320, 390, 768 and 1440 CSS px.
+- The 14-route Microsoft Edge sweep passed **56/56 route/viewport visits** across the same four widths. All routes returned HTTP 200, with zero overflow, modal markers, or page errors. Twelve templates were dark-first and included the shared Ask Daniel launcher. The two recorded held pages, `/apps/live/` and `/apps/pay/`, remain light and omit the launcher.
+- The independent HTTPS smoke pass returned **16/16 HTTP 200** responses for all 14 HTML routes, API health, and the original portrait.
+- Cloudflare readback confirmed the active zone has 14 Worker route entries and the eight Workform/portfolio Workers listed in the status ledger are each at 100% traffic. Their deployment and version identifiers are recorded in the matching 6 December addendum in `apps/STATUS.md`.
+- TLS/HTTPS/HSTS and SSL mode read back unchanged from the previously documented controls. The D1 and AI bindings and compatibility dates were preserved.
+
+No Worker was uploaded or deployed, no route or binding was changed, and no production data was modified. All application publication holds remain active. The only repository changes in this verification pass are these release-document corrections and evidence updates.
