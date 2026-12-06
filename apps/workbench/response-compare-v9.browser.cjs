@@ -47,9 +47,18 @@ const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'C:/Users/xlqxl/node_mod
 
    await page.evaluate(()=>{
     document.getElementById('wbRequestCount').textContent='2';
-    document.getElementById('output').textContent=JSON.stringify({workflow:{id:'workflow-1',revision:2},added:'<img src=x onerror=alert(1)>',stable:true});
-    document.getElementById('http-status').textContent='HTTP 201';
-    document.getElementById('request-summary').textContent='POST /apps/api/workflows | 28ms client-observed | UI fixture two';
+    const output=document.createElement('pre');
+    output.id='output';
+    output.textContent=JSON.stringify({workflow:{id:'workflow-1',revision:2},added:'<img src=x onerror=alert(1)>',stable:true});
+    document.getElementById('output').replaceWith(output);
+    const status=document.createElement('span');
+    status.id='http-status';
+    status.textContent='HTTP 201';
+    document.getElementById('http-status').replaceWith(status);
+    const summary=document.createElement('p');
+    summary.id='request-summary';
+    summary.textContent='POST /apps/api/workflows | 28ms client-observed | UI fixture two';
+    document.getElementById('request-summary').replaceWith(summary);
    });
    await page.waitForFunction(()=>document.getElementById('wbCompareButton')?.disabled===false);
    pass(await page.locator('#wbCompareButton').isEnabled(),'Second confirmed JSON response enables comparison at '+width);

@@ -3,10 +3,7 @@
 
   const byId = id => document.getElementById(id);
   const root = byId('wbExplorer');
-  const output = byId('output');
-  const httpStatus = byId('http-status');
-  const requestSummary = byId('request-summary');
-  if (!root || !output || !httpStatus || !requestSummary || root.dataset.responseCompareReady === 'true') return;
+  if (!root || !byId('output') || !byId('http-status') || !byId('request-summary') || root.dataset.responseCompareReady === 'true') return;
   root.dataset.responseCompareReady = 'true';
 
   const MAX_RESPONSE_CHARS = 65536;
@@ -107,10 +104,17 @@
   }
 
   function inspectResponse() {
-    const statusText = httpStatus.textContent.trim();
-    const summaryText = requestSummary.textContent.trim();
+    const outputNode = byId('output');
+    const statusNode = byId('http-status');
+    const summaryNode = byId('request-summary');
+    if (!outputNode || !statusNode || !summaryNode) {
+      clearSnapshots('Workbench response fields are temporarily unavailable. Comparison was reset.');
+      return;
+    }
+    const statusText = statusNode.textContent.trim();
+    const summaryText = summaryNode.textContent.trim();
     const requestCount = byId('wbRequestCount')?.textContent.trim() || '';
-    const body = output.textContent;
+    const body = outputNode.textContent;
     const fingerprint = [requestCount, statusText, summaryText, body].join('\u0000');
     if (fingerprint === lastFingerprint) return;
     lastFingerprint = fingerprint;
@@ -281,12 +285,12 @@
   }
 
   compareButton.addEventListener('click', renderComparison);
-  for (const target of [output, httpStatus, requestSummary, byId('wbRequestCount')].filter(Boolean)) {
-    new MutationObserver(scheduleInspection).observe(target, {
-      childList: true,
-      characterData: true,
-      subtree: true
-    });
-  }
+  // Workbench can replace the response nodes while rendering each request.
+  // Observe the page subtree and re-resolve the current nodes every time.
+  new MutationObserver(scheduleInspection).observe(document.body, {
+    childList: true,
+    characterData: true,
+    subtree: true
+  });
   inspectResponse();
 })();

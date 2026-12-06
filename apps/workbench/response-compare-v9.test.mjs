@@ -35,6 +35,10 @@ test('Workbench V9 comparison is bounded, tab-memory-only, and avoids HTML execu
  assert.match(canonical,/MAX_FIELDS = 64/);
  assert.match(canonical,/MAX_DEPTH = 6/);
  assert.match(canonical,/MAX_RENDERED_CHANGES = 48/);
+ assert.match(canonical,/new MutationObserver\(scheduleInspection\)\.observe\(document\.body/);
+ assert.match(canonical,/const outputNode = byId\('output'\)/);
+ assert.match(canonical,/const statusNode = byId\('http-status'\)/);
+ assert.match(canonical,/const summaryNode = byId\('request-summary'\)/);
  assert.match(canonical,/Two confirmed JSON responses/);
  assert.match(canonical,/transport outcome is unconfirmed/i);
  assert.doesNotMatch(canonical,/\binnerHTML\b/);
