@@ -11,7 +11,7 @@ const MAX={workflows:10,runs:100,documents:25,evaluations:40,input:2000,doc:3000
 const METHODS=new Set(['GET','POST','PUT','DELETE']);
 const OPS=new Set(['normalize','lowercase','keywords','word_count','excerpt','sha256']);
 const COOKIE='__Secure-wf_guest';
-const common={'x-content-type-options':'nosniff','referrer-policy':'strict-origin-when-cross-origin','cache-control':'no-store','x-frame-options':'DENY'};
+const common={'x-content-type-options':'nosniff','referrer-policy':'strict-origin-when-cross-origin','cache-control':'no-store','x-frame-options':'DENY','cross-origin-resource-policy':'same-origin','permissions-policy':'camera=(), microphone=(), geolocation=()','content-security-policy':"default-src 'none'; base-uri 'none'; frame-ancestors 'none'; object-src 'none'"};
 class Problem extends Error {constructor(status,code){super(code);this.status=status;this.code=code;}}
 const fail=(status,code)=>{throw new Problem(status,code)};
 const ok=(data,status=200,headers={})=>new Response(JSON.stringify(data),{status,headers:{...common,'content-type':'application/json; charset=utf-8',...headers}});
@@ -25,8 +25,21 @@ const dbOne=async(q,...args)=>await q.bind(...args).first();
 const dbAll=async(q,...args)=>(await q.bind(...args).all()).results||[];
 const body=async(req)=>{
   if(req.headers.get('content-type')?.split(';')[0]?.trim()!=='application/json')fail(415,'JSON_REQUIRED');
-  const n=Number(req.headers.get('content-length')||'0');if(n>10000)fail(413,'BODY_TOO_LARGE');
-  const s=await req.text();if(s.length>10000)fail(413,'BODY_TOO_LARGE');
+  const length=req.headers.get('content-length');
+  if(length!==null&&(!/^[0-9]+$/.test(length)||Number(length)>10000))fail(413,'BODY_TOO_LARGE');
+  const reader=req.body?.getReader();if(!reader)fail(400,'BAD_JSON');
+  const chunks=[];let total=0;
+  try{
+    for(;;){
+      const {done,value}=await reader.read();if(done)break;
+      total+=value.byteLength;
+      if(total>10000){await reader.cancel().catch(()=>{});fail(413,'BODY_TOO_LARGE')}
+      chunks.push(value);
+    }
+  }catch(e){if(e instanceof Problem)throw e;fail(400,'BAD_BODY')}
+  const bytes=new Uint8Array(total);let offset=0;
+  for(const chunk of chunks){bytes.set(chunk,offset);offset+=chunk.byteLength;}
+  let s;try{s=new TextDecoder('utf-8',{fatal:true}).decode(bytes)}catch{fail(400,'BAD_UTF8')}
   try{const b=JSON.parse(s);if(!b||Array.isArray(b)||typeof b!=='object')fail(422,'OBJECT_REQUIRED');return b}catch(e){if(e instanceof Problem)throw e;fail(400,'BAD_JSON')}
 };
 const checkMutation=(req)=>{
@@ -156,7 +169,7 @@ const evaluate=async(req,env,w)=>{
 };
 const listEvals=async(env,w)=>{const rows=await dbAll(env.DB.prepare('SELECT result_json FROM evaluations WHERE workspace_id=? ORDER BY created_at DESC LIMIT 40'),w);return ok({ok:true,evaluations:rows.map(r=>JSON.parse(r.result_json))})};
 const reset=async(req,env,w)=>{const b=await body(req);if(b.confirm!=='DELETE MY GUEST WORKSPACE')fail(422,'RESET_CONFIRMATION_REQUIRED');const secret=cookie(req);const tokenHash=await sha(secret);await env.DB.prepare('DELETE FROM guest_sessions WHERE workspace_id=? AND token_hash=?').bind(w,tokenHash).run();return ok({ok:true,deleted:true},200,{'set-cookie':`${COOKIE}=; Path=/apps/; Secure; HttpOnly; SameSite=Strict; Max-Age=0`})};
-const content=(s,type)=>new Response(s,{status:200,headers:{'content-type':type,'cache-control':'public,max-age=120','x-content-type-options':'nosniff','referrer-policy':'strict-origin-when-cross-origin','content-security-policy':"default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'self'"}});
+const content=(s,type)=>new Response(s,{status:200,headers:{'content-type':type,'cache-control':'public,max-age=120','x-content-type-options':'nosniff','referrer-policy':'strict-origin-when-cross-origin','content-security-policy':"default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests"}});
 export default {async fetch(req,env){try{
   const u=new URL(req.url);if(!u.pathname.startsWith('/apps/'))fail(404,'NOT_FOUND');
   if(!METHODS.has(req.method))fail(405,'METHOD_NOT_ALLOWED');

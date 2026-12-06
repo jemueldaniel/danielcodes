@@ -29,6 +29,34 @@ test('homepage prioritizes Ask Daniel and preserves original portfolio essential
   assert.ok(html.includes('prefers-reduced-motion'));
 });
 
+test('recruiter application navigator is visible and its evidence cards are rendered outside the hidden assistant', async () => {
+  const html = await read(prism, '/');
+  const nav = html.indexOf('id="jdDemoNavigator"');
+  const mainStart = html.indexOf('<main');
+  const mainEnd = html.indexOf('</main>', mainStart);
+  const showcase = html.indexOf('<section class="hp-app-showcase"');
+  const results = html.indexOf('id="jdDemoResults"', nav);
+  const hiddenAssistant = html.indexOf('<section class="mono-assistant"');
+  assert.ok(nav > mainStart && nav < showcase && showcase < mainEnd, 'Navigator is placed in visible main content before the app showcase');
+  assert.ok(results > nav && results < showcase, 'Navigator has a dedicated visible result region');
+  let insideHiddenAssistant = false;
+  if (hiddenAssistant >= 0 && hiddenAssistant < nav) {
+    const sectionTags = /<\/?section\b[^>]*>/gi;
+    sectionTags.lastIndex = hiddenAssistant;
+    let depth = 0;
+    let token;
+    while ((token = sectionTags.exec(html)) && token.index < nav) {
+      if (token[0].startsWith('</')) depth -= 1;
+      else depth += 1;
+    }
+    insideHiddenAssistant = depth > 0;
+  }
+  assert.equal(insideHiddenAssistant, false, 'Navigator is not nested in the hidden assistant section');
+  assert.match(html, /messages=document\.getElementById\('jdDemoResults'\)/, 'Evidence cards append to the visible result region');
+  assert.match(html, /messages\.replaceChildren\(card\)/, 'Selecting another app replaces stale evidence results');
+  assert.match(html, /open\.focus\(\{preventScroll:true\}\)/, 'The actual app destination receives focus after selection');
+});
+
 test('catalog exposes ten distinct visuals and exactly scoped statuses', async () => {
   const html = await read(prism, '/apps/');
   unique(html);
@@ -86,4 +114,13 @@ test('public pages contain no known private markers or external script tags', as
       assert.ok(!/<script[^>]+src=["']https?:\/\//i.test(html), path);
     }
   }
+});
+test('recruiter source links pin the currently deployed Microapps V2 and Workbench V9 modules', async () => {
+  const html = await read(prism, '/');
+  const microapps = 'https://github.com/jemueldaniel/danielcodes/blob/bfa9a47d69c5804cf5550477014b4eda69629719/apps/prism/microapps-worker.mjs';
+  const workbench = 'https://github.com/jemueldaniel/danielcodes/blob/b354410fe1e1cc7d74e93ccc73c431db2d3acff1/apps/workbench/worker.mjs';
+  assert.equal(html.split(microapps).length - 1, 4, 'Social, Code, Interface, and Project point to the exact live Microapps V2 source');
+  assert.equal(html.split(workbench).length - 1, 1, 'Developer Workbench points to the exact live V9 source commit');
+  assert.equal(html.includes('feat/workform-visual-inspectors-v5-20261012/apps/prism/microapps-worker.mjs'), false);
+  assert.equal(html.includes('feat/daniel-api-workbench-20261011/apps/workbench/worker.mjs'), false);
 });
