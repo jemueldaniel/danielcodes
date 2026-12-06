@@ -115,3 +115,12 @@ test('public pages contain no known private markers or external script tags', as
     }
   }
 });
+test('recruiter source links pin the currently deployed Microapps V2 and Workbench V9 modules', async () => {
+  const html = await read(prism, '/');
+  const microapps = 'https://github.com/jemueldaniel/danielcodes/blob/bfa9a47d69c5804cf5550477014b4eda69629719/apps/prism/microapps-worker.mjs';
+  const workbench = 'https://github.com/jemueldaniel/danielcodes/blob/b354410fe1e1cc7d74e93ccc73c431db2d3acff1/apps/workbench/worker.mjs';
+  assert.equal(html.split(microapps).length - 1, 4, 'Social, Code, Interface, and Project point to the exact live Microapps V2 source');
+  assert.equal(html.split(workbench).length - 1, 1, 'Developer Workbench points to the exact live V9 source commit');
+  assert.doesNotMatch(html, /feat\\/workform-visual-inspectors-v5-20261012\\/apps\\/prism\\/microapps-worker\\.mjs/);
+  assert.doesNotMatch(html, /feat\\/daniel-api-workbench-20261011\\/apps\\/workbench\\/worker\\.mjs/);
+});
