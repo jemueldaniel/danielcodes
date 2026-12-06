@@ -192,3 +192,7 @@ All **14 zone Worker routes** were read back. All eight inventoried Workform/por
 ### Change boundary
 - This verification session made **no production Worker deployment, route change, D1 data mutation, binding change, zone-setting change, or DNS change**.
 - Workflow/Knowledge presentation, Pay presentation, Agent V18, Code Lab V19, and Project Workspace V11 publication holds remain active. This record does not claim ten production-complete applications or a penetration test.
+
+### GitHub PR metadata refresh after this evidence update
+- After publishing the two documentation-only commits, GitHub's latest PR #18 readback reported head `1a65a665eff8f02d49a94e15f6496eeb9188f1bd`, still open and draft, and `mergeable: false`. The earlier immediately pre-update readback had reported `mergeable: true`; the value changed after the branch update and is recorded here rather than assuming a stable merge state.
+- The latest review list remains **0 submitted reviews**, and the latest combined commit-status readback remains **0 reported statuses**. Keep PR #18 draft and unmerged; do not try to merge while GitHub reports it non-mergeable.
