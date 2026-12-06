@@ -8,8 +8,8 @@ This is the current source, hosting, and release snapshot. It supersedes conflic
 - Repository: `jemueldaniel/danielcodes`
 - Working branch: `feat/workform-shared-ask-dark-20261205`
 - Latest implementation commit: `08213f849c2d331cb6792089c24601856b2a1c03` (`Fix visible homepage recruiter app navigator`).
-- PR #18 remains open, draft, and unmerged; GitHub reports `mergeable: false` at the latest readback. PR #17 (Agent V18 source-only) remains open, draft, and unmerged.
-- The authorized Windows worktree is synchronized to the implementation commit and clean. The production homepage navigator source is published on the same feature branch; no changes to `main` or other project repositories were made.
+- PR #18 remains open, draft, and unmerged. Immediately before this documentation refresh, GitHub reported its head as `255bf19747938f5172119ad95c44e071498c8ac1`, `mergeable: true`, zero submitted reviews, and no commit status checks. This refresh is documentation-only and stays on the same feature branch. PR #17 (Agent V18 source-only) remains open, draft, and unmerged.
+- Immediately before this documentation-only refresh, the authorized Windows worktree was clean and at PR #18 head `255bf19747938f5172119ad95c44e071498c8ac1`; its parent implementation commit is `08213f849c2d331cb6792089c24601856b2a1c03`. No changes to `main` or other project repositories were made.
 
 **Current test evidence**
 - Full repository Node regression: **143/143 PASS** across 29 `*.test.mjs` files on the authorized Windows workstation.
@@ -155,3 +155,40 @@ This was a narrow document-page release, **not** a complete Workform application
 - Implementation source and tests are published in PR #18 commit `08213f849c2d331cb6792089c24601856b2a1c03`. Full Node regression: **143/143 PASS**; recruiter Edge journey: **107/107 PASS**; live homepage navigator: **117/117 PASS** across nine widths.
 - Post-release production acceptance: **14/14 HTTP 200** route smoke; **56/56** route/viewport Edge views (14 HTML routes × four widths), with no overflow, page errors, or modal overlays. The shared Ask launcher remains available on 12/14 templates; `/apps/live/` and `/apps/pay/` remain the two known gaps under their existing presentation holds.
 - No Worker routes, D1 bindings or data, DNS settings, portfolio/document Worker, or independently routed application Worker were changed. This remains a narrow homepage/catalog Worker release and does not mean all ten apps are production-complete.
+
+## 6 December 2026 — current-session re-verification
+
+This addendum records a fresh readback of the authorized branch, public production routes, live browser behavior, and Cloudflare configuration. It does not change any application release status or publication hold.
+
+### Source and regression
+- Immediately before this documentation refresh, the local Windows worktree was clean at PR #18 head `255bf19747938f5172119ad95c44e071498c8ac1`; that documentation commit's parent was implementation commit `08213f849c2d331cb6792089c24601856b2a1c03`.
+- PR #18 was open, draft, and unmerged. The pre-refresh GitHub readback reported `mergeable: true`, zero submitted reviews, and no commit status checks. The current update is documentation-only and stays on the same feature branch.
+- Re-ran the complete Node suite from the authorized worktree: **29 test files, 143/143 passed**, zero failures.
+- Re-ran `apps/prism/hiring-navigator-v6.browser.cjs` against `https://jemueldaniel.website` in Microsoft Edge: **107/107 passed** at 320, 390, 768, and 1440 CSS px. This covers the ten app choices and destinations, public source links, dark-first homepage, Pay/Contract disclosures, shared nonmodal Ask Daniel open/focus/Escape, overflow, and uncaught page errors.
+
+### Live production routes
+- Re-ran the 14-route Microsoft Edge sweep at four widths: **56/56 route/viewport visits returned HTTP 200**. There was no horizontal overflow, blocking modal marker, or page exception.
+- The homepage, catalog, and ten recruiter destinations were checked for dark theme and shared Ask Daniel behavior. **12/14 templates** are dark-first and include the shared launcher. The two exceptions are `/apps/live/` and `/apps/pay/`; both remain light and omit the launcher under their existing publication holds. These gaps were observed and left unchanged.
+- A separate HTTPS smoke pass returned **16/16 HTTP 200** for the 14 HTML routes, `/apps/api/health`, and `/assets/portrait.jpg`.
+
+### Cloudflare control-plane readback
+
+All **14 zone Worker routes** were read back. All eight inventoried Workform/portfolio Workers had a latest deployment at **100% traffic**:
+
+| Worker | Deployment | Version | Traffic |
+|---|---|---|---:|
+| `jemuel-workform-prism-v2` | `23c8239c-edd1-4e20-9c70-b444e26e3161` | `2bbc7d66-a1da-413c-b7fd-4d9c4eef65b2` | 100% |
+| `jemuel-workform-live-v1` | `fdc30d32-9086-4f09-b56b-4a620c374e30` | `8956c2b0-8928-40b0-b1fe-d262ac9f6269` | 100% |
+| `jemuel-workform-agent-public` | `5eab62de-8b74-480b-9348-b22ca0fdad8e` | `e8366845-3021-4716-aa74-b1cebebc56b9` | 100% |
+| `jemuel-workform-developer-workbench` | `367c0cd6-cc8e-4599-ac47-bbeee97da572` | `55d70174-58a1-4def-b2f9-a21cee892dda` | 100% |
+| `jemuel-workform-microapps-v2` | `2fbe5db3-fa4a-4730-9436-7a550f8e8e5e` | `251276bb-495c-4af2-8fc3-0af224b818f7` | 100% |
+| `jemuel-workform-evidence-mono-v3` | `8f2678e0-0b94-4218-ac84-b8ed6c8cf5a5` | `c32a3a83-5694-43b4-b1ab-a28405a8d95d` | 100% |
+| `jemuel-workform-showcase-preview` | `da9561cf-3b40-45d1-9e0b-f3e17edf3d69` | `c463b44a-f501-4348-8660-39fc1ba005ec` | 100% |
+| `jemuel-daniel-portfolio` | `1fc2be3a-8ca9-4af4-91e2-ccbb84084ae5` | `64579cb4-7e55-4526-a8fb-6cd4c5a0667b` | 100% |
+
+- Compatibility dates remain `2026-10-11` for the Workform Workers and `2026-10-06` for the document Worker. The Live V1 `DB` D1 binding and document Worker `AI` binding remain present; other inspected Workers have no bindings.
+- Zone settings remain: minimum TLS `1.2`, TLS 1.3 on, Always Use HTTPS on, HSTS max-age `15552000` seconds with subdomains and preload off, and SSL mode `Full`.
+
+### Change boundary
+- This verification session made **no production Worker deployment, route change, D1 data mutation, binding change, zone-setting change, or DNS change**.
+- Workflow/Knowledge presentation, Pay presentation, Agent V18, Code Lab V19, and Project Workspace V11 publication holds remain active. This record does not claim ten production-complete applications or a penetration test.
