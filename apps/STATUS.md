@@ -7,8 +7,8 @@ This is the current source, hosting, and release snapshot. It supersedes conflic
 **Source control**
 - Repository: `jemueldaniel/danielcodes`
 - Working branch: `feat/workform-shared-ask-dark-20261205`
-- Latest PR #18 source commit: `b354410fe1e1cc7d74e93ccc73c431db2d3acff1` (`fix(workbench): retain confirmed responses during pending requests`).
-- PR #18 remains open, draft, and unmerged at head `b354410fe1e1cc7d74e93ccc73c431db2d3acff1`; current GitHub readback reports `mergeable: true`, zero submitted reviews, and zero combined commit statuses. PR #17 (Agent V18 source-only) remains open, draft, and unmerged.
+- Latest source/test commit: `1e7e4ac94e3f9ca99ef4a0c71f241d164889e687` (`test(portfolio): verify deployed app source links`).
+- PR #18 remains open, draft, and unmerged. Immediately before this documentation refresh its head was `1e7e4ac94e3f9ca99ef4a0c71f241d164889e687`; GitHub reported `mergeable: false`, zero submitted reviews, and zero combined commit statuses. The Prism source-link change and regression test are source-only; PR #17 (Agent V18 source-only) remains open, draft, and unmerged.
 - The registered Windows workstation `xlq` was offline at this re-verification, so its local checkout/cleanliness is not asserted after the latest PR commit. This session used the authorized personal GitHub and Cloudflare connections; no changes to `main` or other project repositories were made.
 
 **Current test evidence**
@@ -228,3 +228,25 @@ This addendum supersedes the earlier V9 candidate statement above. At the earlie
 - V9 is a read-only comparison of the two latest confirmed same-origin HTTP JSON responses. It adds no backend endpoint, persistence, external request, arbitrary URL capability, SDK, or protocol-level MCP implementation.
 - The source-branch verification record for this increment reports Workbench Node tests **5/5** and full Workform Node regression **146/146 across 30 files**. Those Node tests were not rerun in this browser-only re-verification.
 - This release is limited to the independently routed Developer Workbench. It does not change, approve, or release the held Workflow/Knowledge presentation, Pay presentation, Agent V18, Code Lab V19, or Project Workspace V11.
+
+## 6 December 2026 — homepage/catalog acceptance and source-link provenance
+
+### Live homepage and catalog browser acceptance
+- Cloudflare Browser Run / managed Chromium Playwright passed **261/261 UI assertions** across nine widths:
+  - 320, 360, 390 CSS px: **87/87**
+  - 430, 768, 1024 CSS px: **90/90**
+  - 1280, 1440, 1920 CSS px: **84/84**
+- The tested live URLs were `/` and `/apps/`. Assertions covered dark-first rendering; ten swipeable homepage app tiles; ten distinct catalog cards with 4 live and 6 browser-local statuses; both horizontal rails; homepage and catalog Ask Daniel nonmodal open/Escape behavior; DanielWorks' eight proof modules, 16 source/test links, category filters and retrieval search; catalog search, readiness filters, arrow and keyboard navigation; original-color decoded portrait; zero horizontal page overflow; and zero uncaught page errors.
+- These are read-only UI journeys using Cloudflare Browser Run managed Chromium, not Microsoft Edge. No production API, D1, or permanent application data was modified.
+
+### Recruiter source-link correction — source branch only
+- Updated four homepage recruiter navigator links (Social, Code, Interface, Project) to the pinned source commit `bfa9a47d69c5804cf5550477014b4eda69629719` and `apps/prism/microapps-worker.mjs`. The pinned Git blob `a2dfcc1be376ed18ea141d150f515b2f68d08b68` byte-matches the active Microapps V2 Worker module in Cloudflare version `251276bb-495c-4af2-8fc3-0af224b818f7` (100% traffic).
+- Updated the Developer Workbench navigator source link to source commit `b354410fe1e1cc7d74e93ccc73c431db2d3acff1` and `apps/workbench/worker.mjs`. Its pinned Git blob `99a45fccf12925eff3217a1fa0b8a81ed70c12a1` byte-matches active Cloudflare Workbench V9 version `866eff3d-8f38-49c4-a3e6-f044d2b3b134` (100% traffic).
+- Added a regression in `apps/prism/prism.test.mjs` to require the four current Microapps links and one Workbench link and reject the old branch URLs. The test is committed but was **not executed** because the registered Windows workstation was offline.
+- These are source-branch updates only. The production Prism Worker was **not** deployed or changed, so the live site's source links remain at their pre-correction values until an approved Prism release.
+
+### Remaining source/proof gaps
+- Workflow/Knowledge and Agent source links were deliberately left unchanged: the candidate source hashes inspected in GitHub did not exactly match the active Live V1 and Agent V7 Worker module bytes. Reconcile their authoritative deployed source without changing their publication holds before updating those links.
+- Pay's ledger and Contract Lab's pinned EVM source hashes match their current branch source.
+- The ten catalog cards provide a preview or real app destination, but do not each contain a direct source link. The recruiter navigator provides app-source links and the DanielWorks gallery provides per-module source/test links. A catalog-level per-app source/evidence action remains a backlog item.
+- No production Worker, route, D1 binding, or data was changed in this increment. The existing Workflow/Knowledge, Pay, Agent V18, Code Lab V19 and Project Workspace V11 publication holds remain active.
