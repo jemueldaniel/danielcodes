@@ -29,6 +29,34 @@ test('homepage prioritizes Ask Daniel and preserves original portfolio essential
   assert.ok(html.includes('prefers-reduced-motion'));
 });
 
+test('recruiter application navigator is visible and its evidence cards are rendered outside the hidden assistant', async () => {
+  const html = await read(prism, '/');
+  const nav = html.indexOf('id="jdDemoNavigator"');
+  const mainStart = html.indexOf('<main');
+  const mainEnd = html.indexOf('</main>', mainStart);
+  const showcase = html.indexOf('<section class="hp-app-showcase"');
+  const results = html.indexOf('id="jdDemoResults"', nav);
+  const hiddenAssistant = html.indexOf('<section class="mono-assistant"');
+  assert.ok(nav > mainStart && nav < showcase && showcase < mainEnd, 'Navigator is placed in visible main content before the app showcase');
+  assert.ok(results > nav && results < showcase, 'Navigator has a dedicated visible result region');
+  let insideHiddenAssistant = false;
+  if (hiddenAssistant >= 0 && hiddenAssistant < nav) {
+    const sectionTags = /<\/?section\b[^>]*>/gi;
+    sectionTags.lastIndex = hiddenAssistant;
+    let depth = 0;
+    let token;
+    while ((token = sectionTags.exec(html)) && token.index < nav) {
+      if (token[0].startsWith('</')) depth -= 1;
+      else depth += 1;
+    }
+    insideHiddenAssistant = depth > 0;
+  }
+  assert.equal(insideHiddenAssistant, false, 'Navigator is not nested in the hidden assistant section');
+  assert.match(html, /messages=document\.getElementById\('jdDemoResults'\)/, 'Evidence cards append to the visible result region');
+  assert.match(html, /messages\.replaceChildren\(card\)/, 'Selecting another app replaces stale evidence results');
+  assert.match(html, /open\.focus\(\{preventScroll:true\}\)/, 'The actual app destination receives focus after selection');
+});
+
 test('catalog exposes ten distinct visuals and exactly scoped statuses', async () => {
   const html = await read(prism, '/apps/');
   unique(html);
