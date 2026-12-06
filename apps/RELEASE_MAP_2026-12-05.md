@@ -3,7 +3,7 @@
 **Review date:** 6 December 2026
 **Repository:** `jemueldaniel/danielcodes`
 **Working branch:** `feat/workform-shared-ask-dark-20261205`
-**Latest source/test commit:** `1e7e4ac94e3f9ca99ef4a0c71f241d164889e687` (`test(portfolio): verify deployed app source links`)
+**Latest evidence/docs commit before this addendum:** `4532f4b0f5feef062ad9a6651c8e2c9eab018842` (homepage source-link correction: `047ee24d2500f8883bcd75062ebf7f740fd9ff8f`; regression test: `1e7e4ac94e3f9ca99ef4a0c71f241d164889e687`)
 **Classification:** development-branch evidence record; not a declaration that all ten applications are production complete.
 
 ## December 6 current production readback — authoritative
@@ -243,3 +243,35 @@ This addendum supersedes the earlier V9 candidate statement above. At the earlie
 - Pay's ledger and Contract Lab's pinned EVM source hashes match their current branch source.
 - The ten catalog cards provide a preview or real app destination, but do not each contain a direct source link. The recruiter navigator provides app-source links and the DanielWorks gallery provides per-module source/test links. A catalog-level per-app source/evidence action remains a backlog item.
 - No production Worker, route, D1 binding, or data was changed in this increment. The existing Workflow/Knowledge, Pay, Agent V18, Code Lab V19 and Project Workspace V11 publication holds remain active.
+
+## 6 December 2026 — live Microapps V2 interaction acceptance
+
+This browser-only increment exercised the already deployed Social, Code Lab, Project Workspace, and Interface Lab routes. It did not upload or deploy a Worker and did not change D1 or other server data.
+
+### Daniel Social — synthetic session
+- **36/36 assertions passed** across 390 and 1440 CSS px.
+- Verified forward and reverse follow edges, synthetic post creation, like, save, reply, Saved-feed filter, timeline search, and action-log entries.
+- Reset requires a deliberate two-click confirmation. After confirmation, the original two-post synthetic sample returned, relationship edges returned to zero, and the action log cleared.
+- All data remained inside a fresh browser tab's synthetic session storage; no real social account or backend write occurred.
+
+### Daniel Code Lab — bounded language runtime
+- **20/20 assertions passed** across 390 and 1440 CSS px.
+- Verified the valid sample returns **42**, and that the expanded “View exact machine evidence” disclosure exposes actual lexer tokens, AST, IR and execution trace.
+- The undefined identifier case was rejected with `UNBOUND_IDENTIFIER` and a source offset; the Reset action restored and re-executed the valid sample.
+- No arbitrary JavaScript execution was used. There were no page errors or horizontal overflow.
+
+### Daniel Project Workspace — browser-local revisions
+- **18/18 assertions passed** across 390 and 1440 CSS px.
+- Verified save revision 1, save revision 2, actual line diff, restore as new revision 3, previous content readback, and rejection of `../escape.txt` as `INVALID_VIRTUAL_NAME`.
+- Revisions were isolated to the fresh browser's `sessionStorage`; no OS file or server data was touched.
+
+### Daniel Interface Lab — responsive interaction controls
+- **20/20 executed assertions passed** across 390 and 1440 CSS px: Systems tab, preview width control, Quiet motion, high-contrast preview, saved preview state, interaction run, measured tap-target output, and reduced-motion detection.
+- The additional native validation-form journey was **not completed**: the browser tool resolved `#validatedText` but reported it non-visible during the fill attempt. No claim is made that this native form passed. This remains a targeted UI verification item.
+- No page errors were observed before the form visibility blocker; no horizontal overflow was observed.
+
+### Browser and release boundary
+- Tests used Cloudflare Browser Run managed Chromium with Playwright, not Microsoft Edge.
+- A later Browser Run request was rate-limited with an explicit extended cooldown. No retries or alternate browser accounts/paths were used after that response.
+- These results validate bounded app behavior in isolated browser sessions; they do not establish independent penetration-test coverage or qualify any held release.
+- No production Worker version, route, binding, database schema, zone setting, or application data changed. Workflow/Knowledge presentation, Pay presentation, Agent V18, Code Lab V19 and Project Workspace V11 publication holds remain active.
