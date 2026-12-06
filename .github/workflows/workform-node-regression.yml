@@ -41,8 +41,10 @@ jobs:
         run: |
           set -euo pipefail
           while IFS= read -r -d '' file; do
-            node --check "$file"
-          done < <(find apps -type f \\( -name '*.mjs' -o -name '*.cjs' \\) -print0 | sort -z)
+            case "$file" in
+              *.mjs|*.cjs) node --check "$file" ;;
+            esac
+          done < <(find apps -type f -print0 | sort -z)
 
       - name: Run complete Node regression suite
         shell: bash
