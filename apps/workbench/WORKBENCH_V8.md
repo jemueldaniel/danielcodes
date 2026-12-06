@@ -16,3 +16,17 @@ Tests: `node --test apps/workbench/*.test.mjs`; `node apps/workbench/workbench-v
 - Reproduce actual public test with `node apps/workbench/workbench-v8.live.cjs` (Microsoft Edge + Playwright Core installed); this script uses only the fixed owner domain and attempts guest cleanup in `finally` if an intermediate test fails.
 
 **Truthful scope:** HTTP API operations are genuine. No packaged SDK, full MCP interoperability, real funds, production account identities, full offline EVM or private corporate source is claimed. The existing Studio/Pay publication safety holds were not retried or bypassed.
+
+## December 6, 2026 — V9 bounded response comparison
+
+Adds a read-only response-to-response comparison to the existing same-origin Workbench V8 product surface. It compares the two most recent confirmed HTTP JSON responses already observed by the page. Added, removed, and changed JSON paths are identified with previous/current operation and status labels.
+
+- Canonical client source: `response-compare-v9.js`; the reproducible generator `build-response-compare-v9.cjs` embeds those exact bytes in the Workbench Worker and adds the same-origin `/apps/workbench/response-compare.js` GET route.
+- The feature adds no API endpoint, D1 binding, new persistence, external request, third-party dependency, or arbitrary URL capability. It keeps only two snapshots in tab memory and clears them when the current transport result is unconfirmed, invalid JSON, or larger than 64 KB.
+- Traversal is bounded to 64 paths and depth 6, and at most 48 diff rows are rendered. It uses DOM text nodes/textContent for untrusted values. No `innerHTML`, eval, localStorage, sessionStorage, or IndexedDB is used.
+- The control remains disabled until two confirmed responses have been observed. Initial, insufficient-data, invalid-response, and uncertain-transport states are explicit. The component has an accessible title/status, visible keyboard focus and a responsive layout that respects reduced motion.
+- Verification in this source increment: Workbench Node tests **5/5**, V9 Edge UI checks **118/118** at 320, 360, 390, 430, 768, 1024, 1280, 1440 and 1920 CSS px; full Workform Node regression **146/146** across 30 test files. Existing V8 Edge regression **57/57** still passes.
+- Cloudflare currently has the Workbench workers.dev subdomain and Preview URLs disabled. No new preview hostname was enabled. The V9 script has not been uploaded or deployed yet. The existing Workbench Worker version **55d70174-58a1-4def-b2f9-a21cee892dda** and deployment **367c0cd6-cc8e-4599-ac47-bbeee97da572** remain the live baseline. Compatibility date `2026-10-11`, standard usage model and empty bindings are preserved in the current deployment.
+- The live D1 acceptance script was extended to assert V9 behavior using two real responses (guest session and workflow save), then continue run/import/search/evaluate/replay/readback and cleanup. It must only be run after the V9 Worker release is active. A pre-deployment run correctly failed fast at the unavailable control and confirmed its temporary guest workspace was deleted (`200`, `deleted:true`). The prior V8 live D1 acceptance remains **14/14 passed** before this V9 change; no V9 live-D1 acceptance is claimed yet.
+
+This is an incremental Workbench feature candidate, not an SDK/MCP implementation, not a change to the D1 API, and not a release of any held Studio/Pay/Agent/Code/Project application.
