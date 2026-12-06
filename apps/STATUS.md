@@ -15,6 +15,7 @@ This is the current source, hosting, and release snapshot. It supersedes conflic
 - Full repository Node regression: **142/142 PASS** across 29 `*.test.mjs` files on the authorized Windows workstation.
 - Current production HTTP smoke: **15/15** requested endpoints returned HTTP 200 (homepage, catalog, the ten app destinations, résumé, cover letter, and API health).
 - Fresh Microsoft Edge production checks: homepage and catalog at **320, 390, 768, and 1440 CSS px**; **8/8** Ask Daniel launcher interactions passed. The launcher is a visible 62–66px circular button fixed near the lower-left corner; the popup opens, receives focus, is explicitly nonmodal, fits without horizontal overflow, and closes with Escape. Portrait image decoded at 640px width with `filter: none`; no browser page errors were observed.
+- Expanded production route/viewport sweep: **56/56** views (14 HTML routes × four widths) returned HTTP 200, with no horizontal overflow, uncaught page errors, or `aria-modal="true"` surfaces. The shared Ask Daniel script/launcher is present on **12/14** route templates; it is absent on `/apps/live/` and `/apps/pay/` at all tested widths. Both presentation releases remain held, so these two public-route gaps are documented and have not been bypassed.
 - The 142 Node tests are source-level regression evidence, not a penetration test or proof that every feature on all ten apps is production-complete.
 
 **Current production serving topology (Cloudflare readback)**

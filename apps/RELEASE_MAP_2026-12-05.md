@@ -29,6 +29,7 @@ This section supersedes older hosting/version statements below for the current d
 - The full Node test run executed **29 test files** and passed **142/142**.
 - A fresh live HTTP smoke run returned **15/15 HTTP 200** for the homepage, catalog, ten app destinations, résumé, cover letter, and API health.
 - A fresh Microsoft Edge run checked homepage/catalog at 320, 390, 768, and 1440 CSS px. **8/8** Ask Daniel interactions passed: launcher visible and fixed near lower-left; popup open; focus received; `aria-modal="false"`; no horizontal overflow; Escape close; full-color portrait loaded at 640px with no CSS filter; no page errors.
+- Expanded Edge route/viewport sweep: **56/56** views (14 HTML routes × four widths) returned HTTP 200, with no horizontal overflow, uncaught page errors, or `aria-modal="true"` surfaces. The shared Ask Daniel script/launcher is present on **12/14** route templates; it is absent on `/apps/live/` and `/apps/pay/` at all tested widths. Both presentation releases remain held; these public-route gaps remain open rather than being routed around.
 - The December 6 résumé/cover-letter release separately passed **79/79** documented production Edge assertions at four viewport widths, including both PDF endpoints. That release changed only the two document HTML constants in the portfolio Worker.
 
 ### Publication holds and claims boundary
