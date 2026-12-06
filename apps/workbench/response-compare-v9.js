@@ -119,11 +119,19 @@
     if (fingerprint === lastFingerprint) return;
     lastFingerprint = fingerprint;
 
+    if (/Pending/.test(statusText)) {
+      state.textContent = previous && current
+        ? 'A new request is in progress. The last two confirmed responses remain available.'
+        : current
+          ? 'A new request is in progress. One confirmed response is retained.'
+          : 'Waiting for two confirmed JSON responses.';
+      return;
+    }
     if (!/^HTTP\s+[1-5]\d\d(?:\s|$)/.test(statusText) || !body.trim()) {
       const untouched = statusText === 'No request' && summaryText === 'No operation sent.' && (!body.trim() || body.trim() === 'No operation sent.' || body.trim() === 'Run a preset API operation to inspect its real JSON response.');
       clearSnapshots(untouched
         ? 'Waiting for two confirmed JSON responses.'
-        : /Unknown|Pending/.test(statusText)
+        : /Unknown/.test(statusText)
           ? 'Latest transport outcome is unconfirmed. Comparison was reset.'
           : 'A confirmed HTTP JSON response is needed.');
       return;

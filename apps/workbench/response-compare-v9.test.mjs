@@ -41,6 +41,9 @@ test('Workbench V9 comparison is bounded, tab-memory-only, and avoids HTML execu
  assert.match(canonical,/const summaryNode = byId\('request-summary'\)/);
  assert.match(canonical,/Two confirmed JSON responses/);
  assert.match(canonical,/transport outcome is unconfirmed/i);
+ assert.match(canonical,/if \(\/Pending\/\.test\(statusText\)\)/);
+ assert.match(canonical,/HTTP\\s\+\[1-5\]\\d\\d/);
+ assert.match(canonical,/last two confirmed responses remain available/);
  assert.doesNotMatch(canonical,/\binnerHTML\b/);
  assert.doesNotMatch(canonical,/\beval\s*\(|new Function\s*\(/);
  assert.doesNotMatch(canonical,/localStorage|sessionStorage|indexedDB/);

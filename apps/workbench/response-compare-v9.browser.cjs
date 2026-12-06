@@ -46,6 +46,13 @@ const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'C:/Users/xlqxl/node_mod
    pass(await page.locator('#wbCompareButton').isDisabled(),'One response cannot be compared at '+width);
 
    await page.evaluate(()=>{
+    document.getElementById('http-status').textContent='Pending';
+    document.getElementById('request-summary').textContent='POST /apps/api/workflows | pending';
+   });
+   await page.waitForFunction(()=>document.getElementById('wbCompareState')?.textContent.includes('new request is in progress'));
+   pass(await page.locator('#wbCompareButton').isDisabled(),'Pending second request retains one confirmed response without enabling comparison at '+width);
+
+   await page.evaluate(()=>{
     document.getElementById('wbRequestCount').textContent='2';
     const output=document.createElement('pre');
     output.id='output';
