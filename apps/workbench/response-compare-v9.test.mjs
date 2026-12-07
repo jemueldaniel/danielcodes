@@ -70,3 +70,22 @@ test('Workbench V10 theme is dark-first, monochrome and ice-blue without OS ligh
  assert.match(css,/color-scheme:dark/);
  assert.match(css,/--accent:#9ecbff/);
 });
+
+
+test('Workbench V10 final theme wins over the legacy cascade',async()=>{
+ const page=await get('/apps/workbench/');
+ assert.equal(page.status,200);
+ const html=await page.text();
+ const root=html.indexOf('<html lang="en" id="wbV10Root">');
+ const legacy=html.indexOf('id="workbench-dark-stage"');
+ const finalTheme=html.indexOf('id="wb-v10-theme-final"');
+ assert.ok(root>=0,'Workbench root has a stable V10 theme scope');
+ assert.ok(legacy>=0,'Legacy style layer remains accounted for');
+ assert.ok(finalTheme>legacy,'Final V10 theme is emitted after legacy Workbench styles');
+ const css=html.slice(finalTheme,html.indexOf('</style>',finalTheme));
+ assert.match(css,/html#wbV10Root\s*\{[\s\S]*--bg:#0b1119!important/);
+ assert.match(css,/--accent:#9ecbff!important/);
+ assert.match(css,/html#wbV10Root body[\s\S]*background-color:#0b1119!important/);
+ assert.match(css,/html#wbV10Root \.panel[\s\S]*background:#121b27!important/);
+ assert.match(css,/html#wbV10Root \.wb-ask-circle img[\s\S]*filter:none!important/);
+});
