@@ -1,16 +1,17 @@
 # Workform Engineering Apps — Evidence Ledger
 
-## Current authoritative snapshot — 7 December 2026 (readback at 10:30 Asia/Manila)
+## Current authoritative snapshot — 7 December 2026 (latest CI and release-map refresh)
 
-This block is the newest verified snapshot and supersedes the older 6 December "current authoritative snapshot" below. The exact PR head recorded here is the source baseline immediately before this documentation refresh; the two documentation commits that follow are source-of-truth updates only.
+This block supersedes the older 6 December current-state section below. Production configuration was read-only verified earlier on 7 December; the later source/test checkpoint is recorded separately here. No production changes were made.
 
 **Source control**
 - Repository: `jemueldaniel/danielcodes`
 - Branch: `feat/workform-shared-ask-dark-20261205`
-- PR #18: open, draft, unmerged, mergeable; base `feat/workform-agent-v18-source-only-20261012`; 61 commits and 35 changed files at reviewed head `77bb0674cf2eb5bd6ffa9c55e933ac36b62fcbd3`. GitHub reported zero submitted reviews.
-- Exact-head pull-request CI run #55 (`47729900966`), job `146336633725`: completed successfully. The log confirms **150/150 tests passed**, **31 test files**, zero failures, cancellations, or skips; Node 22 application syntax scan passed; generated `page.mjs` and `client.mjs` checks reported `SYNC`; `npm ci` dependency audit reported **0 vulnerabilities**.
+- PR #18 remains open, draft, unmerged, and mergeable, based on `feat/workform-agent-v18-source-only-20261012`; the tested source checkpoint is `6446d60f0cf746e79a3686eefbda17a998bdf205` (65 commits and 35 changed files at that checkpoint). No reviews were submitted.
+- Exact-head pull-request CI run #62 (`47736833739`), job `146358724884`: completed successfully. **151/151 tests passed** across **31 Node test files**, zero failures, cancellations, or skips. Node 22 application syntax scan passed; generated `page.mjs` and `client.mjs` checks reported `SYNC`; `npm ci` audited 18 packages and reported **0 vulnerabilities**.
+- The new test verifies the Interface Lab native validation form is within the labeled, initially collapsed `Native control testbench` disclosure; it checks the associated label, required 3–30 character input constraints, submit control, live status region, and native validity/event handler contract. This is a Node structural/contract regression, **not** a browser fill/submit acceptance. The prior browser attempt had not expanded the disclosure; the valid/invalid browser journey remains unverified.
 - This is hosted Linux Node CI. It is not a current Microsoft Edge/browser visual pass, live D1 journey, penetration test, or release qualification.
-- Authorized Windows workstation `xlq` was offline at the recheck (last seen 22 hours earlier). Its current checkout, branch cleanliness, uncommitted files, and installed Edge state therefore remain **unverified**. Do not infer that its worktree is clean.
+- Authorized Windows workstation `xlq` was offline at the latest check (last seen approximately 22 hours earlier). Its current checkout, branch cleanliness, uncommitted files, and installed Edge state remain **unverified**. Do not infer that its worktree is clean.
 
 **Current Cloudflare route and Worker readback**
 All listed deployment percentages were read from the current deployment objects; no Worker source, route, binding, or deployment was changed in this readback.
