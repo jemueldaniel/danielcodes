@@ -88,6 +88,27 @@ test('each independent app page is semantically complete and honest', async () =
   assert.match(contract, /No deployed contract, blockchain state, Solidity compiler/);
 });
 
+test('Interface Lab native validation form is present inside its labeled disclosure', async () => {
+  const html = await read(microapps, '/apps/interface/');
+  const opening = '<details id="v17NativeExtras" class="v17-native-extras">';
+  const start = html.indexOf(opening);
+  const mainEnd = html.indexOf('</main>', start);
+  assert.ok(start >= 0 && mainEnd > start, 'The native testbench disclosure is inside the Interface Lab main content');
+  const disclosure = html.slice(start, mainEnd);
+  assert.ok(disclosure.includes('<summary>Native control testbench'), 'The disclosure has a visible, named native summary');
+  assert.doesNotMatch(opening, /\\bopen\\b/i, 'The advanced testbench is intentionally collapsed on initial render');
+  assert.match(disclosure, /<form id="validation">/);
+  assert.match(disclosure, /<label for="validatedText">Required example field<\\/label>/);
+  assert.match(disclosure, /<input id="validatedText" type="text" minlength="3" maxlength="30" required placeholder="Enter 3\\+ characters">/);
+  assert.match(disclosure, /<button type="submit" class="btn">Validate field<\\/button>/);
+  assert.match(disclosure, /<p class="status" id="uiStatus" role="status" aria-live="polite">/);
+
+  const script = await read(microapps, '/apps/interface/app.js');
+  assert.match(script, /\\$\\('validation'\\)\\.addEventListener\\('submit'/);
+  assert.match(script, /checkValidity\\(\\)/);
+  assert.match(script, /emit\\('native_form'/);
+});
+
 test('known browser modules are served, unknown nested paths rejected', async () => {
   for (const slug of ['code','project','interface','social','contract']) {
     const response = await get(microapps, '/apps/'+slug+'/app.js');
