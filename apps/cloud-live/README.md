@@ -37,7 +37,7 @@ No private job records, access tokens, customer data or other startup source fil
 The active `jemuel-workform-live-v1` production module set has been recovered read-only from Cloudflare and preserved, separately from the newer held presentation candidate, in [`deployed-v1/`](deployed-v1/).
 
 - Active version: `8956c2b0-8928-40b0-b1fe-d262ac9f6269`; active deployment: `fdc30d32-9086-4f09-b56b-4a620c374e30`; 100% traffic.
-- `deployed-v1/worker.mjs` is byte-exact to the deployed module (19,? exact source file bytes are recorded by GitHub blob `1882724886558356c7e94bc2246edeee2ef01f9b`).
+- `deployed-v1/worker.mjs` is byte-exact to the deployed module (18,934 exact UTF-8 source bytes are recorded by GitHub blob `1882724886558356c7e94bc2246edeee2ef01f9b`).
 - `deployed-v1/page.mjs` and `deployed-v1/client.mjs` match their deployed module Git blobs `0a5901f2ab83d1e788df3d1a6122908217385203` and `a5997ea71b37c2283c731883dfd04731b113fe35`.
 - All three files are a self-contained reference copy; relative imports resolve within the snapshot. See its README for provenance and boundaries.
 
