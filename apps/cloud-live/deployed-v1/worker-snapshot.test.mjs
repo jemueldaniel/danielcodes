@@ -28,11 +28,11 @@ test('recovered production V1 serves its exact UI module pair without database a
 test('recovered production V1 rejects unexpected paths and unsupported methods',async()=>{
   const outside=await request('/private/');
   assert.equal(outside.status,404);
-  assert.equal(await outside.text(),'NOT_FOUND');
+  assert.deepEqual(await outside.json(),{ok:false,error:'NOT_FOUND'});
 
   const unknown=await request('/apps/unknown/');
   assert.equal(unknown.status,404);
-  assert.equal(await unknown.text(),'NOT_FOUND');
+  assert.deepEqual(await unknown.json(),{ok:false,error:'NOT_FOUND'});
 
   const put=await request('/apps/live/','PUT');
   assert.equal(put.status,405);
