@@ -53,3 +53,8 @@ The Workform branch has a GitHub Actions Node regression workflow. It installs t
 ## Per-app source and verification
 
 The Workform catalog source branch now exposes pinned source and test links on all ten app cards. It distinguishes the live Agent V7 from held Agent V18, the active Microapps V2 and Workbench V9 sources, the recovered Live V1 production source snapshot, the offline EVM engine, and the browser-only fictional Pay ledger. The catalog change is branch-only and is not yet deployed. See [the app status ledger](apps/STATUS.md) and [Prism source notes](apps/prism/README.md).
+
+
+## Production source snapshot regression
+
+The exact recovered Workform Live V1 Worker snapshot is kept under [`apps/cloud-live/deployed-v1/`](apps/cloud-live/deployed-v1/). Its in-process route/security regression is part of the full CI suite; the 7 December 2026 run passed **150/150** Node tests. This is source-reference validation, not a D1 mutation test or new production release.
