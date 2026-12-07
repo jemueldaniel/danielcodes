@@ -48,3 +48,8 @@ The current Worker release is Cloudflare version 8 at 100% traffic; exact deploy
 ## Repeatable source regression
 
 The Workform branch has a GitHub Actions Node regression workflow. It installs the pinned offline EVM dependencies, syntax-checks Workform modules, verifies the generated Workflow/Knowledge Worker modules against their editable sources, and runs all `apps/**/*.test.mjs` tests. The 6 December 2026 run passed **147/147** tests. See [the app status ledger](apps/STATUS.md) for the exact run, source checkpoint, and what this CI result does not verify.
+
+
+## Per-app source and verification
+
+The Workform catalog source branch now exposes pinned source and test links on all ten app cards. It distinguishes the live Agent V7 from held Agent V18, the active Microapps V2 and Workbench V9 sources, the recovered Live V1 production source snapshot, the offline EVM engine, and the browser-only fictional Pay ledger. The catalog change is branch-only and is not yet deployed. See [the app status ledger](apps/STATUS.md) and [Prism source notes](apps/prism/README.md).
