@@ -8,17 +8,20 @@
 
 ## December 7 latest source/test readback — authoritative
 
-This section records the latest source/test checkpoint. The Cloudflare route and security settings below were read-only verified at the 10:30 Asia/Manila checkpoint; the latest source/test head is `6446d60f0cf746e79a3686eefbda17a998bdf205`. It supersedes the older 6 December production snapshot below. This documentation refresh changes no application runtime.
+This section records the latest source/test and design-research checkpoint. The Cloudflare route and security settings below were read-only verified on 7 December at approximately 11:37 Asia/Manila; the current source branch head is `ca029967d036d88e55621482e2642233b3e2dab3`. It supersedes the older 6 December production snapshot below. The updates are source/tests/documentation only and do not change application runtime.
 
 ### GitHub and CI
-- PR #18 is open, draft, unmerged, and mergeable; base `feat/workform-agent-v18-source-only-20261012`, with 65 commits and 35 changed files at tested head `6446d60f0cf746e79a3686eefbda17a998bdf205`; zero submitted reviews.
-- GitHub Actions PR run **#62** (`47736833739`), job `146358724884`, completed successfully on that exact head: **151/151 Node tests passed** across **31 test files**; zero failures/cancellations/skips; Node 22 syntax validation and generated Live V1 module checks passed; the 18-package dependency audit reported **0 vulnerabilities**.
-- Added a Node contract regression for Interface Lab's `#validatedText` form under the collapsed, named `Native control testbench` disclosure. It checks the visible summary, label association, required 3–30 character constraints, submit control, live status region, and actual form validity/event-handling code. The browser attempt that previously reported the input as non-visible had not opened the disclosure; the real browser valid/invalid submit journey remains **unverified**, not passed.
-- The Windows workstation `xlq` was offline at the latest recheck (last seen approximately 22 hours earlier). No current local worktree cleanliness or fresh Microsoft Edge run is asserted.
-- The CI evidence is hosted Linux Node only. It is not a browser visual pass, production D1 acceptance, independent penetration test, or release qualification.
+- PR #18 is open, draft, unmerged, and mergeable; base `feat/workform-agent-v18-source-only-20261012`, with 70 commits and 36 changed files at the current docs head; zero submitted reviews.
+- Latest application test checkpoint `36cc8f0f0d447622854a8ddb90330aca5f2df180` (68 commits, 35 changed files at that point) passed GitHub Actions PR run **#68** (`47743767077`), job `146380760188`: **151/151 Node tests passed** across **31 files**, zero failures/cancellations/skips; Node 22 syntax validation and generated Live V1 module checks passed; the 18-package audit reported **0 vulnerabilities**. Push run **#67** (`47743762427`) also passed.
+- The Interface Lab test now verifies the *actual rendered* `<details id="v17NativeExtras">` element starts collapsed, contains the named `Native control testbench` summary and the associated `#validatedText` label/input (required, 3–30 characters), and exposes the native submit/status and validity-handler contract. The browser valid/invalid form journey remains **unverified**; this Node regression is not browser acceptance.
+- Added `apps/DESIGN_BENCHMARKS_2026-12-07.md` (commit `f608d1123562b75fcd7249a7c6ce401b2072a0b8`). The design review covers xyflow, CodeMirror 6, Radix Primitives and TanStack Table, compares their patterns and MIT licensing, and recommends no new dependencies for the current static Worker architecture. No third-party code was copied and no package was added.
+- Windows workstation `xlq` remains offline (last seen 23 hours ago). Its current worktree cleanliness and new Microsoft Edge testing remain unverified.
+- These are hosted Linux Node CI results. They are not browser visual acceptance, live D1 qualification, penetration testing, or Worker release qualification.
+
+
 
 ### Cloudflare routes and active Workers
-The following were re-read from the personal Cloudflare account's zone route table, Worker settings, version lists, and deployment objects. All listed allocations are 100%.
+The following were re-read from the personal Cloudflare account's zone route table, Worker settings, version lists, and deployment objects on 7 December around 11:37 Asia/Manila. All listed allocations are 100%.
 
 | Route / mapping | Worker | Active version | Deployment | Binding / compatibility |
 |---|---|---|---|---|
@@ -41,7 +44,7 @@ The following were re-read from the personal Cloudflare account's zone route tab
 - The old Cloudflare rate-limit listing endpoint returns HTTP 410 because it is deprecated; the current rule was read through the Rulesets API.
 
 ### Boundary
-No Worker upload/deployment, route change, binding change, D1 mutation, DNS update, or Cloudflare zone write occurred during this readback or the following source-only test/documentation updates. The catalog source-link additions remain unshipped branch source. No new browser or live HTTPS acceptance is inferred from configuration reads or the static Interface Lab test. The native Interface Lab form still needs an actual expanded-disclosure valid/invalid browser journey. The Workflow/Knowledge, Pay, Agent V18, Code Lab V19, and Project Workspace V11 holds remain active.
+No Worker upload/deployment, route change, binding change, D1 mutation, DNS update, or Cloudflare zone write occurred during this readback or the following source-only test/documentation updates. The catalog source-link additions remain unshipped branch source. No new browser or live HTTPS acceptance is inferred from configuration reads or the static Interface Lab test. The native Interface Lab form still needs an actual expanded-disclosure valid/invalid browser journey; static Node coverage does not replace this. The Workflow/Knowledge, Pay, Agent V18, Code Lab V19, and Project Workspace V11 holds remain active.
 
 ## Historical production readback — 6 December 2026 (superseded by the 7 December section above)
 
