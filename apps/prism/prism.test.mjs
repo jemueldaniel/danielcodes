@@ -124,3 +124,39 @@ test('recruiter source links pin the currently deployed Microapps V2 and Workben
   assert.equal(html.includes('feat/workform-visual-inspectors-v5-20261012/apps/prism/microapps-worker.mjs'), false);
   assert.equal(html.includes('feat/daniel-api-workbench-20261011/apps/workbench/worker.mjs'), false);
 });
+
+
+test('all ten catalog cards expose pinned public source and app-specific verification links', async () => {
+  const html = await read(prism, '/apps/');
+  const gridStart = html.indexOf('id="appGrid"');
+  const gridEnd = html.indexOf('</div></section>', gridStart);
+  assert.ok(gridStart >= 0 && gridEnd > gridStart, 'Catalog app grid exists');
+  const grid = html.slice(gridStart, gridEnd);
+  const cards = [...grid.matchAll(/<article class="card" data-stage="[a-z]+"[\s\S]*?<\/article>/g)].map(match => match[0]);
+  assert.equal(cards.length, 10, 'Exactly ten application cards remain in the catalog');
+
+  const expected = ['workflow','knowledge','agent','social','pay','workbench','code','contract','interface','project'];
+  const ids = [];
+  for (let i = 0; i < cards.length; i++) {
+    const card = cards[i];
+    const resources = card.match(/<div class="card-resources" data-app-resources="([^"]+)"[^>]*>([\s\S]*?)<\/div>/);
+    assert.ok(resources, 'Application '+(i+1)+' has a visible source/test links region');
+    ids.push(resources[1]);
+    const links = [...resources[2].matchAll(/<a\b([^>]*)>(.*?)<\/a>/g)];
+    assert.ok(links.length >= 2, resources[1]+' has both source and verification destinations');
+    for (const link of links) {
+      const attrs = link[1];
+      assert.match(attrs, /href="https:\/\/github\.com\/jemueldaniel\/danielcodes\/(?:blob|tree)\/[0-9a-f]{40}\//, 'Every source/evidence destination is a pinned public GitHub commit');
+      assert.match(attrs, /target="_blank"/);
+      assert.match(attrs, /rel="noopener noreferrer"/);
+      assert.doesNotMatch(attrs, /localhost|127\.0\.0\.1|\.internal/i);
+    }
+  }
+  assert.deepEqual(ids, expected, 'Each link group belongs to the correct app and is in catalog order');
+
+  assert.ok(html.includes('/apps/cloud-live/deployed-v1/'), 'Workflow and Knowledge point to the recovered deployed V1 source snapshot');
+  assert.ok(html.includes('4761b14190a5f7c4c8f71d069630b4a0ac72e846/apps/agent/worker.mjs'), 'Agent points to the exact deployed V7 Worker source, not the held V18 cockpit');
+  assert.ok(html.includes('bfa9a47d69c5804cf5550477014b4eda69629719/apps/prism/microapps-worker.mjs'), 'Microapps point to the exact active V2 Worker source');
+  assert.ok(html.includes('b354410fe1e1cc7d74e93ccc73c431db2d3acff1/apps/workbench/worker.mjs'), 'Workbench points to the exact active V9 Worker source');
+  assert.ok(html.includes('Browser-preview source'), 'Daniel Pay source remains explicitly a browser preview, not a real wallet or production payment service');
+});
