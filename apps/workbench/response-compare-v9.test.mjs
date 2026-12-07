@@ -62,10 +62,10 @@ test('Workbench V10 theme is dark-first, monochrome and ice-blue without OS ligh
  assert.equal(page.status,200);
  const html=await page.text();
  assert.match(html,/<meta name="color-scheme" content="dark">/);
- assert.match(html,/:root\\{color-scheme:dark;[^}]*--bg:#0b1119;[^}]*--fg:#eef4fb;[^}]*--panel:#121b27;[^}]*--edge:#2b3b4f;[^}]*--sub:#1a2635;[^}]*--accent:#9ecbff;[^}]*--muted:#a7b8cc/);
- assert.doesNotMatch(html,/prefers-color-scheme\\s*:\\s*dark/i,'The initial palette must not depend on the visitor OS theme');
+ assert.match(html,/:root\{color-scheme:dark;[^}]*--bg:#0b1119;[^}]*--fg:#eef4fb;[^}]*--panel:#121b27;[^}]*--edge:#2b3b4f;[^}]*--sub:#1a2635;[^}]*--accent:#9ecbff;[^}]*--muted:#a7b8cc/);
+ assert.doesNotMatch(html,/prefers-color-scheme\s*:\s*dark/i,'The initial palette must not depend on the visitor OS theme');
  assert.doesNotMatch(html,/#806448|#cbb398|#f6f5f0|#232521/i,'The old warm/light palette must not be emitted');
- const css=html.match(/<style>([\\s\\S]*?)<\\/style>/)?.[1]||'';
+ const css=html.match(/<style>([\s\S]*?)<\/style>/)?.[1]||'';
  assert.ok(css.length>1000,'The first-party page theme is present in the emitted HTML');
  assert.match(css,/color-scheme:dark/);
  assert.match(css,/--accent:#9ecbff/);
