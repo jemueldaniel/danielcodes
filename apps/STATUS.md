@@ -293,3 +293,36 @@ This browser-only increment exercised the already deployed Social, Code Lab, Pro
 - This is Linux GitHub Actions / Node 22 evidence, not native Microsoft Edge, browser UI acceptance, D1 end-to-end, penetration testing, or Worker release qualification. The registered Windows workstation remains offline. Browser Run remains under its previously reported cooldown.
 - No Cloudflare Worker, route, binding, D1 data, DNS record, zone security setting, or production application data changed. PR #18 remains open, draft, and unmerged. All existing Workflow/Knowledge, Pay, Agent V18, Code Lab V19 and Project Workspace V11 publication holds remain active.
 - Source checkpoint before this documentation append: `c1c11f46f16f32b4bf8cfa6b67b0b586d65b5cc4`. CI run: `47663702396`.
+
+
+## 7 December 2026 — deployed-source recovery and ten-card source links
+
+### Exact deployed source recovery
+
+- Read-only Cloudflare download of active Live V1 jemuel-workform-live-v1 (version 8956c2b0-8928-40b0-b1fe-d262ac9f6269, deployment fdc30d32-9086-4f09-b56b-4a620c374e30, 100% traffic) recovered its self-contained source set to apps/cloud-live/deployed-v1/.
+- The Worker, page and client modules were re-read from GitHub and matched their deployed Git blob SHA-1 values exactly:
+  - worker.mjs: 1882724886558356c7e94bc2246edeee2ef01f9b, 18,934 bytes.
+  - page.mjs: 0a5901f2ab83d1e788df3d1a6122908217385203.
+  - client.mjs: a5997ea71b37c2283c731883dfd04731b113fe35.
+- The current public Agent V7 Worker (version e8366845-3021-4716-aa74-b1cebebc56b9, deployment 5eab62de-8b74-480b-9348-b22ca0fdad8e, 100% traffic) was matched to apps/agent/worker.mjs at commit 4761b14190a5f7c4c8f71d069630b4a0ac72e846, exact Git blob d62953a88d2de4b6e44429c18d27da123ee0dc34.
+- Existing exact-source reconciliations remain: Microapps V2 source commit bfa9a47d69c5804cf5550477014b4eda69629719 and Workbench V9 source commit b354410fe1e1cc7d74e93ccc73c431db2d3acff1. The public catalog now links to those matching source snapshots rather than candidate Agent V18 or stale source branches.
+- A narrow static secret-pattern scan of recovered Live V1 code found no PEM private key, GitHub token, AWS access key, Slack token, Cloudflare token literal, generic secret-assignment literal, or known private-history marker. This is not a complete independent security audit; environment secret values were not accessed.
+
+### Catalog source/evidence links — feature branch only
+
+- Added source and test links to all 10 app cards in the Prism-generated /apps/ catalog.
+- Workflow and Knowledge link to the recovered production V1 source snapshot and API contract tests.
+- Agent links to deployed V7 source and V7 tests; the held V18 cockpit is not represented as live.
+- Social, Code, Contract UI, Interface and Project link to the exact shared Microapps V2 Worker source. Contract additionally links to the offline EthereumJS engine and its tests.
+- Workbench links to the exact active V9 Worker source and response-comparison tests.
+- Pay links are explicitly labeled as browser-preview source and fictional-ledger tests; they are not a production payment service or real wallet.
+- GitHub links are pinned to commits and use target=_blank with rel=noopener noreferrer. A new regression verifies ten resource groups, app order, safe GitHub destinations and truthful source labels.
+
+### Tests and release boundary
+
+- GitHub Actions run #35 (47729329423) and pull-request run #36 (47729333928) on commit fc181a3ad4780b79e3544f0b0dc433817f6b9b94 both passed 148/148 Node tests, zero failures, across 30 test files.
+- The same run passed Node 22 syntax checks across Workform modules and the generated Live V1 source --check. npm ci --prefix apps/contract-engine installed 17 pinned packages and audited 18 packages with 0 known vulnerabilities.
+- An earlier run exposed a false-negative test assertion expecting a trailing slash on a valid GitHub directory URL; the assertion was corrected and both full runs passed. No app behavior was weakened to resolve it.
+- The recovered Live V1 folder is a reference snapshot, not a deployment candidate. The parent directory's newer dark-first presentation and hardened Worker remain source-only under the existing Workflow/Knowledge hold.
+- The ten-card catalog change is source-only in PR #18. No Prism, Live V1, Agent, Microapps, Workbench or portfolio Worker was uploaded or deployed. No route, binding, D1 data or Cloudflare zone setting changed. Pay presentation, Workflow/Knowledge presentation, Agent V18, Code Lab V19 and Project Workspace V11 holds remain active.
+- Browser verification is distinct from this Node CI result. The Windows machine xlq was still offline at the last check; no new Microsoft Edge result is claimed for this increment.
