@@ -42,3 +42,16 @@ Source and route checks: Prism 26/26; first standalone Worker 46/46; additional 
 Outstanding work: full server-backed Social/Pay/Code/Project/Interface integration, offline EVM compiler/runtime security qualification, real SDK/MCP interoperability, durable atomic Agent orchestration, independent privacy/resource hardening, and cross-browser accessibility/performance evidence.
 
 Run `node --test apps/prism/prism.test.mjs` to execute the included Node source tests in an authorized environment. This README itself does not constitute a test pass.
+
+
+## 7 December 2026 — per-app source and verification links
+
+The current PR #18 source branch adds a compact source/verification footer to each of the ten Prism catalog cards. Every GitHub URL is pinned to a commit, uses a safe new-tab relationship, and identifies the implementation that the link actually represents.
+
+- Workflow and Knowledge point to the exact recovered active Live V1 source snapshot and the repository API contract tests.
+- Agent points to the exact active Agent V7 Worker and V7 tests. It does **not** point to the held V18 cockpit as if it were live.
+- Social, Code, Contract UI, Interface and Project point to the exact active Microapps V2 Worker; the Contract card separately links the pinned offline EVM engine and its tests.
+- Developer Workbench points to the exact active V9 Worker and V9 comparison tests.
+- Pay links are explicitly labeled as browser-preview source and fictional-ledger tests; they are not a production payment service or real wallet.
+
+The catalog source-link change is source-branch only. It has not been deployed to the Prism Worker. The earlier route/truth matrix is historical; the currently active Contract Lab now has four bounded offline EthereumJS EVM scenarios in the Microapps V2 deployment, with the separate Solidity compiler / general contract-auditing limitations unchanged.
