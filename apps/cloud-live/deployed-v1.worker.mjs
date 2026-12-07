@@ -2,8 +2,8 @@
  * Isolated Workform recruiter sandbox, Cloudflare Workers + D1.
  * Same-origin guest workspaces only. No accounts, private corpus, LLM, wallet, or native code execution.
  */
-import {liveHtml} from './page.mjs';
-import {liveJs} from './client.mjs';
+import {liveHtml} from './deployed-v1/page.mjs';
+import {liveJs} from './deployed-v1/client.mjs';
 
 const ORIGIN='https://jemueldaniel.website';
 const MAX_AGE_SECONDS=24*60*60;
