@@ -90,13 +90,15 @@ test('each independent app page is semantically complete and honest', async () =
 
 test('Interface Lab native validation form is present inside its labeled disclosure', async () => {
   const html = await read(microapps, '/apps/interface/');
-  const opening = '<details id="v17NativeExtras" class="v17-native-extras">';
+  const match = html.match(/<details\b[^>]*\bid="v17NativeExtras"[^>]*>/);
+  assert.ok(match, 'The native testbench disclosure is present in the rendered page');
+  const opening = match[0];
   const start = html.indexOf(opening);
   const mainEnd = html.indexOf('</main>', start);
   assert.ok(start >= 0 && mainEnd > start, 'The native testbench disclosure is inside the Interface Lab main content');
   const disclosure = html.slice(start, mainEnd);
   assert.ok(disclosure.includes('<summary>Native control testbench'), 'The disclosure has a visible, named native summary');
-  assert.doesNotMatch(opening, /\bopen\b/i, 'The advanced testbench is intentionally collapsed on initial render');
+  assert.doesNotMatch(opening, /\sopen(?:\s|=|>)/i, 'The actual rendered disclosure is initially collapsed');
   assert.match(disclosure, /<form id="validation">/);
   assert.match(disclosure, /<label for="validatedText">Required example field<\/label>/);
   assert.match(disclosure, /<input id="validatedText" type="text" minlength="3" maxlength="30" required placeholder="Enter 3\+ characters">/);
