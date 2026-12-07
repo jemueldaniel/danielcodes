@@ -382,3 +382,15 @@ This browser-only increment exercised the already deployed Social, Code Lab, Pro
 - The first test iteration exposed two mismatches between assumed and actual legacy routing responses (structured JSON for 404, and PATCH—not PUT—is unsupported at the Worker method gate). The test was corrected to match the recovered implementation; no production source was changed.
 - GitHub Actions run **#50** (`47729822464`) on commit `12bb095d546a2ece4a2f125889883b065347c11c` passed **150/150 Node tests** across **31 test files**, zero failures. Syntax scan and generated-source checks passed. Dependency install audited 18 packages with **0 known vulnerabilities**.
 - This final source/test increment remains feature-branch only. It does not qualify or deploy the held Workflow/Knowledge presentation. No Cloudflare Worker, route, binding, D1 record, or zone setting changed.
+
+
+## Production deployment — Developer Workbench V10, 7 December 2026
+
+- Promoted the exact reviewed source at commit `bda0ec2f95b00dec99b721f131bb1c4936b0026d`, Worker blob `08580fd1e294aa188fb14d0d966154da89d8377e`, to the existing Cloudflare Worker `jemuel-workform-developer-workbench`.
+- Cloudflare Worker version **10** is `d11c1db7-c34e-4356-8bf6-5f4d3f4bfc98`; production deployment is `ec985481-e5ca-4c3e-b313-f341ac5ada36`, with **100% traffic allocation**.
+- The existing route `jemueldaniel.website/apps/workbench/*` still targets that Worker. Compatibility date `2026-10-11`, empty compatibility flags, standard usage model, and zero bindings are preserved. No DNS, zone, D1, route, or account subdomain setting was changed.
+- Previous production Worker version 8 `866eff3d-8f38-49c4-a3e6-f044d2b3b134` and deployment `cdeed934-8154-4776-97a0-8b389fbf91de` remain available as rollback.
+- Hosted GitHub Actions runs #91 and #92 on the source/docs checkpoint passed **152/152 Node tests** across 31 test files; syntax checks, generated-module synchronization, and the 18-package audit (0 known vulnerabilities) passed.
+- Post-deploy Cloudflare Browser Rendering loaded `https://jemueldaniel.website/apps/workbench/` at a 390px mobile viewport with HTTP 200, correct page title, and the dark color-scheme metadata in the rendered HTML. The page's restrictive CSP blocked injected page assertion code, so this result does **not** establish computed-color assertions or interaction acceptance. A screenshot response was returned by the API but was not visually inspected in this checkpoint.
+- The required Microsoft Edge suite (45 V10 theme checks across nine widths) remains **not executed** because the authorized Windows workstation `xlq` is offline. Do not represent the Browser Rendering HTML check as Edge acceptance or a completed visual review.
+- This is a bounded Workbench theme release only. It does not remove or qualify any existing Workflow/Knowledge, Pay, Agent V18, Code Lab V19, or Project Workspace V11 publication hold.
