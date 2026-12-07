@@ -7,14 +7,15 @@ This block supersedes the older 6 December current-state section below. Producti
 **Source control**
 - Repository: `jemueldaniel/danielcodes`
 - Branch: `feat/workform-shared-ask-dark-20261205`
-- PR #18 remains open, draft, unmerged, and mergeable, based on `feat/workform-agent-v18-source-only-20261012`; the tested source checkpoint is `6446d60f0cf746e79a3686eefbda17a998bdf205` (65 commits and 35 changed files at that checkpoint). No reviews were submitted.
-- Exact-head pull-request CI run #62 (`47736833739`), job `146358724884`: completed successfully. **151/151 tests passed** across **31 Node test files**, zero failures, cancellations, or skips. Node 22 application syntax scan passed; generated `page.mjs` and `client.mjs` checks reported `SYNC`; `npm ci` audited 18 packages and reported **0 vulnerabilities**.
-- The new test verifies the Interface Lab native validation form is within the labeled, initially collapsed `Native control testbench` disclosure; it checks the associated label, required 3–30 character input constraints, submit control, live status region, and native validity/event handler contract. This is a Node structural/contract regression, **not** a browser fill/submit acceptance. The prior browser attempt had not expanded the disclosure; the valid/invalid browser journey remains unverified.
-- This is hosted Linux Node CI. It is not a current Microsoft Edge/browser visual pass, live D1 journey, penetration test, or release qualification.
-- Authorized Windows workstation `xlq` was offline at the latest check (last seen approximately 22 hours earlier). Its current checkout, branch cleanliness, uncommitted files, and installed Edge state remain **unverified**. Do not infer that its worktree is clean.
+- PR #18 remains open, draft, unmerged, and mergeable, based on `feat/workform-agent-v18-source-only-20261012`; current branch head is `f608d1123562b75fcd7249a7c6ce401b2072a0b8` (69 commits and 36 changed files), with zero submitted reviews. The latest application test commit is `36cc8f0f0d447622854a8ddb90330aca5f2df180` (68 commits, 35 changed files).
+- Pull-request CI run #68 (`47743767077`), job `146380760188`, passed on exact code/test head `36cc8f0f0d447622854a8ddb90330aca5f2df180`: **151/151 tests passed** across **31 Node test files**, zero failures, cancellations, or skips. Node 22 application syntax scan passed; generated `page.mjs` and `client.mjs` checks reported `SYNC`; `npm ci` audited 18 packages and reported **0 vulnerabilities**. Push run #67 (`47743762427`) also passed.
+- Strengthened the Interface Lab regression so the initially collapsed state is asserted against the actual rendered `<details id="v17NativeExtras">` opening tag, rather than a hard-coded expected string. The test also checks the named summary, associated label, required 3–30 character input, submit control, live status region, and native validity/event-handler contract. This remains a Node structural/contract regression, **not** a browser fill/submit acceptance. The valid/invalid browser journey remains unverified.
+- Added `apps/DESIGN_BENCHMARKS_2026-12-07.md` in documentation commit `f608d1123562b75fcd7249a7c6ce401b2072a0b8`. The research compares xyflow, CodeMirror 6, Radix Primitives and TanStack Table, maps their useful patterns to Workform, records MIT-license/source checks, and deliberately recommends no new runtime dependencies until the current static Worker architecture has a justified bundle/qualification path. No third-party code or packages were added.
+- This is hosted Linux Node CI. It is not a current Microsoft Edge/browser visual pass, live D1 journey, penetration test, or release qualification. The website fetch service could not retrieve the live domain in this pass; no live route or visual pass is claimed.
+- Authorized Windows workstation `xlq` is offline (last seen 23 hours ago). Its current checkout, branch cleanliness, uncommitted files, and installed Edge state remain **unverified**. Do not infer that its worktree is clean.
 
 **Current Cloudflare route and Worker readback**
-All listed deployment percentages were read from the current deployment objects; no Worker source, route, binding, or deployment was changed in this readback.
+All listed deployment percentages were read from the current deployment objects in the 7 December 11:37 Asia/Manila readback; no Worker source, route, binding, or deployment was changed in this readback.
 
 | Host path / mapping | Serving Worker | Active version | Deployment | Allocation and configuration |
 |---|---|---|---|---|
@@ -38,8 +39,8 @@ All listed deployment percentages were read from the current deployment objects;
 
 **Current release and verification boundaries**
 - No Cloudflare configuration, Worker, deployment, route, D1 binding, or production data was changed in this readback.
-- No fresh Microsoft Edge/browser visual acceptance or production HTTPS route sweep is claimed for this increment. The latest exact-head CI result is Node-only. Existing dated browser and production evidence remains historical evidence for its recorded checkpoint.
-- The current PR catalog/source-link work remains branch-only; it has not been deployed to the Prism Worker.
+- No fresh Microsoft Edge/browser visual acceptance or production HTTPS route sweep is claimed for this increment. The 151/151 result is exact for code/test head `36cc8f0f0d447622854a8ddb90330aca5f2df180`; the later `f608d1123562b75fcd7249a7c6ce401b2072a0b8` commit adds documentation only and has its own CI runs tracked separately. Existing dated browser and production evidence remains historical evidence for its recorded checkpoint.
+- The current PR catalog/source-link work and open-source benchmark documentation remain branch-only; neither has been deployed to the Prism Worker.
 - Existing publication holds remain active: Workflow/Knowledge presentation, Pay presentation, Agent V18, Code Lab V19, and Project Workspace V11. Public Agent remains V7. Do not route around a hold.
 - Daniel Coins remain fictional and non-monetary; Workbench is an HTTP/JSON inspector and does not claim a packaged SDK/MCP product.
 - The independent security-scanner access denial is not bypassed. No complete penetration test is claimed.
