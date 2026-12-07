@@ -286,3 +286,15 @@ This browser-only increment exercised the already deployed Social, Code Lab, Pro
 - This is Linux GitHub Actions / Node 22 evidence, not native Microsoft Edge, browser UI acceptance, D1 end-to-end, penetration testing, or Worker release qualification. The registered Windows workstation remains offline. Browser Run remains under its previously reported cooldown.
 - No Cloudflare Worker, route, binding, D1 data, DNS record, zone security setting, or production application data changed. PR #18 remains open, draft, and unmerged. All existing Workflow/Knowledge, Pay, Agent V18, Code Lab V19 and Project Workspace V11 publication holds remain active.
 - Source checkpoint before this documentation append: `c1c11f46f16f32b4bf8cfa6b67b0b586d65b5cc4`. CI run: `47663702396`.
+
+
+## 7 December 2026 — exact source reconciliation and recruiter catalog traceability
+
+This is a source-recovery and source-branch UX increment. It does not change production deployment state.
+
+- Recovered the exact deployed Workform Live V1 worker.mjs, page.mjs and client.mjs into apps/cloud-live/deployed-v1/, with all three Git blob SHA-1 values matching read-only Cloudflare module downloads. Active version remains 8956c2b0-8928-40b0-b1fe-d262ac9f6269 / deployment fdc30d32-9086-4f09-b56b-4a620c374e30, 100%.
+- Reconciled the active Agent V7 source to commit 4761b14190a5f7c4c8f71d069630b4a0ac72e846, blob d62953a88d2de4b6e44429c18d27da123ee0dc34, matching the deployed e8366845-3021-4716-aa74-b1cebebc56b9 module. This keeps V7 and held V18 clearly separate.
+- Added pinned source and verification links to all ten Prism catalog cards. Each card now offers source/evidence appropriate to its scope; Pay remains clearly identified as a browser preview, and Contract links the actual offline EVM engine separately from its UI Worker.
+- Added a regression requiring ten distinct, ordered source/evidence link groups and safe pinned GitHub destinations.
+- GitHub Actions run #35 (47729329423) and PR run #36 (47729333928): 148/148 pass, 30 test files, zero failures; syntax scan, generated-source check and 18-package audit passed (0 known vulnerabilities).
+- The new source and catalog work is not deployed. No Cloudflare Worker, route, binding, D1 data or zone setting changed. All prior publication holds remain active. No new Edge/browser visual pass is claimed.
