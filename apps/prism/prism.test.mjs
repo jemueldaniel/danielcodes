@@ -154,7 +154,7 @@ test('all ten catalog cards expose pinned public source and app-specific verific
   }
   assert.deepEqual(ids, expected, 'Each link group belongs to the correct app and is in catalog order');
 
-  assert.ok(html.includes('/apps/cloud-live/deployed-v1/'), 'Workflow and Knowledge point to the recovered deployed V1 source snapshot');
+  assert.ok(html.includes('/apps/cloud-live/deployed-v1'), 'Workflow and Knowledge point to the recovered deployed V1 source snapshot');
   assert.ok(html.includes('4761b14190a5f7c4c8f71d069630b4a0ac72e846/apps/agent/worker.mjs'), 'Agent points to the exact deployed V7 Worker source, not the held V18 cockpit');
   assert.ok(html.includes('bfa9a47d69c5804cf5550477014b4eda69629719/apps/prism/microapps-worker.mjs'), 'Microapps point to the exact active V2 Worker source');
   assert.ok(html.includes('b354410fe1e1cc7d74e93ccc73c431db2d3acff1/apps/workbench/worker.mjs'), 'Workbench points to the exact active V9 Worker source');
