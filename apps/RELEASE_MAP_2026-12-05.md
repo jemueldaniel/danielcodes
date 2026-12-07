@@ -298,3 +298,10 @@ This is a source-recovery and source-branch UX increment. It does not change pro
 - Added a regression requiring ten distinct, ordered source/evidence link groups and safe pinned GitHub destinations.
 - GitHub Actions run #35 (47729329423) and PR run #36 (47729333928): 148/148 pass, 30 test files, zero failures; syntax scan, generated-source check and 18-package audit passed (0 known vulnerabilities).
 - The new source and catalog work is not deployed. No Cloudflare Worker, route, binding, D1 data or zone setting changed. All prior publication holds remain active. No new Edge/browser visual pass is claimed.
+
+
+## 7 December 2026 — recovered Live V1 snapshot regression
+
+The recovered `apps/cloud-live/deployed-v1/` production reference now has an executable Node regression test. It verifies the original UI/script routes and security headers, structured not-found responses for paths outside the app, and 405 behavior for the unsupported PATCH method. It uses no D1 binding and performs no live write.
+
+GitHub Actions run #50 (`47729822464`) on final code checkpoint `12bb095d546a2ece4a2f125889883b065347c11c` completed with **150/150 tests passed across 31 test files**, zero failures. The module syntax scan, generated-source `--check`, and 18-package dependency audit (0 known vulnerabilities) passed. This remains source-only; production deployments and all publication holds are unchanged.
