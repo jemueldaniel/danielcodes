@@ -349,3 +349,15 @@ This is a source-recovery and source-branch UX increment. It does not change pro
 The recovered `apps/cloud-live/deployed-v1/` production reference now has an executable Node regression test. It verifies the original UI/script routes and security headers, structured not-found responses for paths outside the app, and 405 behavior for the unsupported PATCH method. It uses no D1 binding and performs no live write.
 
 GitHub Actions run #50 (`47729822464`) on final code checkpoint `12bb095d546a2ece4a2f125889883b065347c11c` completed with **150/150 tests passed across 31 test files**, zero failures. The module syntax scan, generated-source `--check`, and 18-package dependency audit (0 known vulnerabilities) passed. This remains source-only; production deployments and all publication holds are unchanged.
+
+
+## Production deployment — Developer Workbench V10, 7 December 2026
+
+- Promoted the exact reviewed source at commit `bda0ec2f95b00dec99b721f131bb1c4936b0026d`, Worker blob `08580fd1e294aa188fb14d0d966154da89d8377e`, to the existing Cloudflare Worker `jemuel-workform-developer-workbench`.
+- Cloudflare Worker version **10** is `d11c1db7-c34e-4356-8bf6-5f4d3f4bfc98`; production deployment is `ec985481-e5ca-4c3e-b313-f341ac5ada36`, with **100% traffic allocation**.
+- The existing route `jemueldaniel.website/apps/workbench/*` still targets that Worker. Compatibility date `2026-10-11`, empty compatibility flags, standard usage model, and zero bindings are preserved. No DNS, zone, D1, route, or account subdomain setting was changed.
+- Previous production Worker version 8 `866eff3d-8f38-49c4-a3e6-f044d2b3b134` and deployment `cdeed934-8154-4776-97a0-8b389fbf91de` remain available as rollback.
+- Hosted GitHub Actions runs #91 and #92 on the source/docs checkpoint passed **152/152 Node tests** across 31 test files; syntax checks, generated-module synchronization, and the 18-package audit (0 known vulnerabilities) passed.
+- Post-deploy Cloudflare Browser Rendering loaded `https://jemueldaniel.website/apps/workbench/` at a 390px mobile viewport with HTTP 200, correct page title, and the dark color-scheme metadata in the rendered HTML. The page's restrictive CSP blocked injected page assertion code, so this result does **not** establish computed-color assertions or interaction acceptance. A screenshot response was returned by the API but was not visually inspected in this checkpoint.
+- The required Microsoft Edge suite (45 V10 theme checks across nine widths) remains **not executed** because the authorized Windows workstation `xlq` is offline. Do not represent the Browser Rendering HTML check as Edge acceptance or a completed visual review.
+- This is a bounded Workbench theme release only. It does not remove or qualify any existing Workflow/Knowledge, Pay, Agent V18, Code Lab V19, or Project Workspace V11 publication hold.
