@@ -21,3 +21,10 @@ A narrow static pattern scan of the recovered `worker.mjs` found no PEM private 
 ## Important release boundary
 
 This directory is a **historical production reference**, not the current editable candidate. The newer parent-directory source has a dark-first presentation update and additional request-hardening work; its Worker module is not byte-identical to this active production snapshot. Do not deploy this directory or replace the active Worker without a separate route/binding/source preflight, full tests, and an approved release gate. The existing Workflow/Knowledge presentation hold remains active.
+
+
+## Snapshot regression coverage — 7 December 2026
+
+The reference snapshot is imported by `worker-snapshot.test.mjs`. The test verifies that the recovered UI and same-origin JavaScript routes render from the recovered module pair, that the expected security headers are present, that paths outside the public app and unknown app paths return structured 404 errors, and that an unsupported PATCH method returns 405.
+
+The test uses the in-process Worker module with no D1 binding and performs no database operation or production request. It is included in the full Workform Node regression suite.
