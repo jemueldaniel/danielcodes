@@ -33,7 +33,7 @@ const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'C:/Users/xlqxl/node_mod
    await page.goto(origin+'/apps/workbench/',{waitUntil:'networkidle'});
    const theme=await page.evaluate(()=>{
     const root=document.documentElement;
-    const styles=[...document.querySelectorAll('style')].map(node=>node.textContent||'').join('\\n');
+    const styles=[...document.querySelectorAll('style')].map(node=>node.textContent||'').join(' ');
     return {
      meta:document.querySelector('meta[name="color-scheme"]')?.content||'',
      scheme:getComputedStyle(root).colorScheme,
