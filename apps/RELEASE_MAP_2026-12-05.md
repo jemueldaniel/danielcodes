@@ -8,15 +8,19 @@
 
 ## December 7 latest source/test readback — authoritative
 
-This section records the latest source/test and design-research checkpoint. The Cloudflare route and security settings below were read-only verified on 7 December at approximately 11:37 Asia/Manila; the current source branch head is `ca029967d036d88e55621482e2642233b3e2dab3`. It supersedes the older 6 December production snapshot below. The updates are source/tests/documentation only and do not change application runtime.
+This section records the latest Workform source/test and design-research checkpoint. The Cloudflare route and security settings below were read-only verified on 7 December at approximately 11:37 Asia/Manila. The latest tested application code head is `93b91371be4c0e84d5b87b942da09b5a587b452d`; subsequent documentation commits record the same state and the candidate boundary. This section supersedes the older 6 December production snapshot below. No application runtime or production configuration was changed.
 
 ### GitHub and CI
-- PR #18 is open, draft, unmerged, and mergeable; base `feat/workform-agent-v18-source-only-20261012`, with 70 commits and 36 changed files at the current docs head; zero submitted reviews.
-- Latest application test checkpoint `36cc8f0f0d447622854a8ddb90330aca5f2df180` (68 commits, 35 changed files at that point) passed GitHub Actions PR run **#68** (`47743767077`), job `146380760188`: **151/151 Node tests passed** across **31 files**, zero failures/cancellations/skips; Node 22 syntax validation and generated Live V1 module checks passed; the 18-package audit reported **0 vulnerabilities**. Push run **#67** (`47743762427`) also passed.
-- The Interface Lab test now verifies the *actual rendered* `<details id="v17NativeExtras">` element starts collapsed, contains the named `Native control testbench` summary and the associated `#validatedText` label/input (required, 3–30 characters), and exposes the native submit/status and validity-handler contract. The browser valid/invalid form journey remains **unverified**; this Node regression is not browser acceptance.
-- Added `apps/DESIGN_BENCHMARKS_2026-12-07.md` (commit `f608d1123562b75fcd7249a7c6ce401b2072a0b8`). The design review covers xyflow, CodeMirror 6, Radix Primitives and TanStack Table, compares their patterns and MIT licensing, and recommends no new dependencies for the current static Worker architecture. No third-party code was copied and no package was added.
-- Windows workstation `xlq` remains offline (last seen 23 hours ago). Its current worktree cleanliness and new Microsoft Edge testing remain unverified.
+- PR #18 remains open, draft, unmerged, and mergeable, based on `feat/workform-agent-v18-source-only-20261012`, with zero submitted reviews. Tested application code head `93b91371be4c0e84d5b87b942da09b5a587b452d` had 77 commits and 36 changed files.
+- Exact-head PR run **#86** (`47744595545`), job `146383377846`, and push run **#85** (`47744589219`), job `146383357453`, both passed: **152/152 Node tests** across **31 test files**, zero failures/cancellations/skips; Node 22 syntax checks and generated Live V1 module synchronization passed; the 18-package dependency audit reported **0 vulnerabilities**.
+- Interface Lab regression checks the actual rendered `<details id="v17NativeExtras">` initially collapsed state, named `Native control testbench` summary, associated `#validatedText` label, required 3–30 character input, native submit and live status contract. Real browser valid/invalid submission remains **unverified**.
+- Added Workbench V10 theme candidate in `apps/workbench/worker.mjs`. It sets deterministic dark-first charcoal/navy styling, ice-blue `#9ecbff` accent and neutral text; removes warm palette tokens and OS-dependent palette overrides, including a conflicting legacy V8 explorer override. Node test `Workbench V10 theme is dark-first...` is test #150 in the 152/152 suite.
+- The existing Edge script `apps/workbench/response-compare-v9.browser.cjs` now adds five computed-theme assertions at each of nine viewport widths (45 assertions total), including metadata and computed scheme, background, accent and absence of OS theme overrides. The Edge script itself has **not** run because the authorized Windows workstation is offline. No screenshot or browser-visual acceptance is claimed.
+- Added `apps/workbench/WORKBENCH_V10_THEME.md` (commit `23bf1cded27b7dbfedfa85408f386f6a1e3f98fd`) with the exact source commits, regression coverage, CI runs and release hold. Added `apps/DESIGN_BENCHMARKS_2026-12-07.md` (commit `f608d1123562b75fcd7249a7c6ce401b2072a0b8`) comparing xyflow, CodeMirror 6, Radix and TanStack Table, with MIT license/source review and no new dependencies. No third-party code was copied or installed.
+- The workstation `xlq` remains offline (last seen 23 hours ago). Current local worktree state and Microsoft Edge execution remain unverified.
 - These are hosted Linux Node CI results. They are not browser visual acceptance, live D1 qualification, penetration testing, or Worker release qualification.
+
+
 
 
 
@@ -44,7 +48,7 @@ The following were re-read from the personal Cloudflare account's zone route tab
 - The old Cloudflare rate-limit listing endpoint returns HTTP 410 because it is deprecated; the current rule was read through the Rulesets API.
 
 ### Boundary
-No Worker upload/deployment, route change, binding change, D1 mutation, DNS update, or Cloudflare zone write occurred during this readback or the following source-only test/documentation updates. The catalog source-link additions remain unshipped branch source. No new browser or live HTTPS acceptance is inferred from configuration reads or the static Interface Lab test. The native Interface Lab form still needs an actual expanded-disclosure valid/invalid browser journey; static Node coverage does not replace this. The Workflow/Knowledge, Pay, Agent V18, Code Lab V19, and Project Workspace V11 holds remain active.
+No Worker upload/deployment, route change, binding change, D1 mutation, DNS update, or Cloudflare zone write occurred during this readback or the following source-only changes. The catalog source-link additions, open-source benchmark, and Workbench V10 theme candidate remain unshipped branch source. The Workbench Worker stays at version 8 with 100% allocation; the V10 theme has not been deployed. The native Interface Lab valid/invalid form journey and the Workbench V10 Edge visual suite remain unverified; Node contract tests do not replace browser acceptance. The Workflow/Knowledge, Pay, Agent V18, Code Lab V19, and Project Workspace V11 holds remain active.
 
 ## Historical production readback — 6 December 2026 (superseded by the 7 December section above)
 
