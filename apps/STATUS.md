@@ -1,8 +1,52 @@
 # Workform Engineering Apps — Evidence Ledger
 
-## Current authoritative snapshot — 6 December 2026
+## Current authoritative snapshot — 7 December 2026 (readback at 10:30 Asia/Manila)
 
-This is the current source, hosting, and release snapshot. It supersedes conflicting status statements in the older chronological notes below. Historical entries are retained for provenance; use the newest explicitly dated addendum for each release scope.
+This block is the newest verified snapshot and supersedes the older 6 December "current authoritative snapshot" below. The exact PR head recorded here is the source baseline immediately before this documentation refresh; the two documentation commits that follow are source-of-truth updates only.
+
+**Source control**
+- Repository: `jemueldaniel/danielcodes`
+- Branch: `feat/workform-shared-ask-dark-20261205`
+- PR #18: open, draft, unmerged, mergeable; base `feat/workform-agent-v18-source-only-20261012`; 61 commits and 35 changed files at reviewed head `77bb0674cf2eb5bd6ffa9c55e933ac36b62fcbd3`. GitHub reported zero submitted reviews.
+- Exact-head pull-request CI run #55 (`47729900966`), job `146336633725`: completed successfully. The log confirms **150/150 tests passed**, **31 test files**, zero failures, cancellations, or skips; Node 22 application syntax scan passed; generated `page.mjs` and `client.mjs` checks reported `SYNC`; `npm ci` dependency audit reported **0 vulnerabilities**.
+- This is hosted Linux Node CI. It is not a current Microsoft Edge/browser visual pass, live D1 journey, penetration test, or release qualification.
+- Authorized Windows workstation `xlq` was offline at the recheck (last seen 22 hours earlier). Its current checkout, branch cleanliness, uncommitted files, and installed Edge state therefore remain **unverified**. Do not infer that its worktree is clean.
+
+**Current Cloudflare route and Worker readback**
+All listed deployment percentages were read from the current deployment objects; no Worker source, route, binding, or deployment was changed in this readback.
+
+| Host path / mapping | Serving Worker | Active version | Deployment | Allocation and configuration |
+|---|---|---|---|---|
+| `/`, exact `/apps/`, `/ui-20261011/*` | `jemuel-workform-prism-v2` | 14 · `2bbc7d66-a1da-413c-b7fd-4d9c4eef65b2` | `23c8239c-edd1-4e20-9c70-b444e26e3161` | 100%; compatibility `2026-10-11`; no bindings |
+| `/apps/api/*`, `/apps/live/*` | `jemuel-workform-live-v1` | 4 · `8956c2b0-8928-40b0-b1fe-d262ac9f6269` | `fdc30d32-9086-4f09-b56b-4a620c374e30` | 100%; compatibility `2026-10-11`; D1 `DB` binding preserved |
+| `/apps/agent/*` | `jemuel-workform-agent-public` | 6 · `e8366845-3021-4716-aa74-b1cebebc56b9` | `5eab62de-8b74-480b-9348-b22ca0fdad8e` | 100%; compatibility `2026-10-11`; no bindings; public Agent V7 |
+| `/apps/workbench/*` | `jemuel-workform-developer-workbench` | 8 · `866eff3d-8f38-49c4-a3e6-f044d2b3b134` | `cdeed934-8154-4776-97a0-8b389fbf91de` | 100%; compatibility `2026-10-11`; no bindings |
+| `/apps/contract/*`, `/apps/social/*`, `/apps/code/*`, `/apps/project/*`, `/apps/interface/*` | `jemuel-workform-microapps-v2` | 9 · `251276bb-495c-4af2-8fc3-0af224b818f7` | `2fbe5db3-fa4a-4730-9436-7a550f8e8e5e` | 100%; compatibility `2026-10-11`; no bindings |
+| `/apps/evidence/*` | `jemuel-workform-evidence-mono-v3` | 3 · `c32a3a83-5694-43b4-b1ab-a28405a8d95d` | `8f2678e0-0b94-4218-ac84-b8ed6c8cf5a5` | 100%; compatibility `2026-10-11`; no bindings |
+| Generic `/apps/*` fallback | `jemuel-workform-showcase-preview` | 3 · `c463b44a-f501-4348-8660-39fc1ba005ec` | `da9561cf-3b40-45d1-9e0b-f3e17edf3d69` | 100%; compatibility `2026-10-11`; no bindings; not a separate Pay production service |
+| Résumé / cover-letter custom-domain fallback | `jemuel-daniel-portfolio` | 18 · `64579cb4-7e55-4526-a8fb-6cd4c5a0667b` | `1fc2be3a-8ca9-4af4-91e2-ccbb84084ae5` | 100%; compatibility `2026-10-06`; existing `AI` binding preserved |
+
+**Current Cloudflare edge controls — read-only verification**
+- Minimum TLS: **1.2**; TLS 1.3: **on**; Always Use HTTPS: **on**.
+- HSTS: enabled, max age **15,552,000 seconds** (six months), apex only (`include_subdomains=false`), preload disabled, `nosniff=true`.
+- SSL mode remains **Full**; certificate status is active and Cloudflare reports no validation errors. Keep Full unchanged until every applicable origin certificate is independently verified.
+- Security level: medium.
+- Managed WAF phase entrypoint: one enabled `execute` rule references the **Cloudflare Managed Free Ruleset v89**, whose ruleset object contains **44/44 enabled rules**.
+- Rate-limit phase `http_ratelimit`: one enabled rule covers `/apps/api/*` and `/api/chat/stream`, at **50 requests per IP/colo per 10 seconds** with a **10-second mitigation**. Rate-limit ruleset ID: `0c192c6558084d74b2722b779542da0e`, version 2.
+- The legacy `/zones/{zone_id}/rate_limits` read endpoint returned HTTP 410 because Cloudflare deprecated that API; the active rate-limit configuration above was verified through the Rulesets API instead.
+
+**Current release and verification boundaries**
+- No Cloudflare configuration, Worker, deployment, route, D1 binding, or production data was changed in this readback.
+- No fresh Microsoft Edge/browser visual acceptance or production HTTPS route sweep is claimed for this increment. The latest exact-head CI result is Node-only. Existing dated browser and production evidence remains historical evidence for its recorded checkpoint.
+- The current PR catalog/source-link work remains branch-only; it has not been deployed to the Prism Worker.
+- Existing publication holds remain active: Workflow/Knowledge presentation, Pay presentation, Agent V18, Code Lab V19, and Project Workspace V11. Public Agent remains V7. Do not route around a hold.
+- Daniel Coins remain fictional and non-monetary; Workbench is an HTTP/JSON inspector and does not claim a packaged SDK/MCP product.
+- The independent security-scanner access denial is not bypassed. No complete penetration test is claimed.
+- Hourly build automation remains paused because the scheduler does not support the requested hourly recurrence.
+
+## Historical snapshot — 6 December 2026 (superseded by the 7 December snapshot above)
+
+This section records the source, hosting, and release state as it was known on 6 December 2026. It is retained for provenance; its current-state values are superseded by the 7 December snapshot at the top of this file.
 
 **Source control**
 - Repository: `jemueldaniel/danielcodes`
