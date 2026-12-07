@@ -6,14 +6,15 @@
 **Latest evidence/docs commit before this addendum:** `4532f4b0f5feef062ad9a6651c8e2c9eab018842` (homepage source-link correction: `047ee24d2500f8883bcd75062ebf7f740fd9ff8f`; regression test: `1e7e4ac94e3f9ca99ef4a0c71f241d164889e687`)
 **Classification:** development-branch evidence record; not a declaration that all ten applications are production complete.
 
-## December 7 current readback — authoritative (10:30 Asia/Manila)
+## December 7 latest source/test readback — authoritative
 
-This section records the latest read-only repository and Cloudflare verification. It supersedes the 6 December production snapshot below. The source checkpoint was PR #18 head `77bb0674cf2eb5bd6ffa9c55e933ac36b62fcbd3`; this refresh itself is a documentation-only update on the same draft branch.
+This section records the latest source/test checkpoint. The Cloudflare route and security settings below were read-only verified at the 10:30 Asia/Manila checkpoint; the latest source/test head is `6446d60f0cf746e79a3686eefbda17a998bdf205`. It supersedes the older 6 December production snapshot below. This documentation refresh changes no application runtime.
 
 ### GitHub and CI
-- PR #18 is open, draft, unmerged, and mergeable; base `feat/workform-agent-v18-source-only-20261012`, 61 commits, 35 changed files, and zero submitted reviews at the reviewed head.
-- GitHub Actions PR run **#55** (`47729900966`), job `146336633725`, completed successfully on that exact head: **150/150 Node tests passed** across **31 test files**; zero failures/cancellations/skips; Node 22 syntax validation and the generated Live V1 module check passed; dependency audit reported **0 vulnerabilities**.
-- The Windows workstation `xlq` was offline at the recheck (last seen 22 hours earlier). No current local worktree cleanliness or fresh Microsoft Edge run is asserted.
+- PR #18 is open, draft, unmerged, and mergeable; base `feat/workform-agent-v18-source-only-20261012`, with 65 commits and 35 changed files at tested head `6446d60f0cf746e79a3686eefbda17a998bdf205`; zero submitted reviews.
+- GitHub Actions PR run **#62** (`47736833739`), job `146358724884`, completed successfully on that exact head: **151/151 Node tests passed** across **31 test files**; zero failures/cancellations/skips; Node 22 syntax validation and generated Live V1 module checks passed; the 18-package dependency audit reported **0 vulnerabilities**.
+- Added a Node contract regression for Interface Lab's `#validatedText` form under the collapsed, named `Native control testbench` disclosure. It checks the visible summary, label association, required 3–30 character constraints, submit control, live status region, and actual form validity/event-handling code. The browser attempt that previously reported the input as non-visible had not opened the disclosure; the real browser valid/invalid submit journey remains **unverified**, not passed.
+- The Windows workstation `xlq` was offline at the latest recheck (last seen approximately 22 hours earlier). No current local worktree cleanliness or fresh Microsoft Edge run is asserted.
 - The CI evidence is hosted Linux Node only. It is not a browser visual pass, production D1 acceptance, independent penetration test, or release qualification.
 
 ### Cloudflare routes and active Workers
@@ -40,7 +41,7 @@ The following were re-read from the personal Cloudflare account's zone route tab
 - The old Cloudflare rate-limit listing endpoint returns HTTP 410 because it is deprecated; the current rule was read through the Rulesets API.
 
 ### Boundary
-No Worker upload/deployment, route change, binding change, D1 mutation, DNS update, or Cloudflare zone write occurred during this readback. The catalog source-link additions remain unshipped branch source. No new browser or live HTTPS acceptance is inferred from configuration reads. The Workflow/Knowledge, Pay, Agent V18, Code Lab V19, and Project Workspace V11 holds remain active.
+No Worker upload/deployment, route change, binding change, D1 mutation, DNS update, or Cloudflare zone write occurred during this readback or the following source-only test/documentation updates. The catalog source-link additions remain unshipped branch source. No new browser or live HTTPS acceptance is inferred from configuration reads or the static Interface Lab test. The native Interface Lab form still needs an actual expanded-disclosure valid/invalid browser journey. The Workflow/Knowledge, Pay, Agent V18, Code Lab V19, and Project Workspace V11 holds remain active.
 
 ## Historical production readback — 6 December 2026 (superseded by the 7 December section above)
 
