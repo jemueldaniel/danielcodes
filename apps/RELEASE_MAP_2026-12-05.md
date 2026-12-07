@@ -1,14 +1,50 @@
 # Workform — Release Evidence Map
 
-**Review date:** 6 December 2026
+**Review date:** 7 December 2026 (Asia/Manila)
 **Repository:** `jemueldaniel/danielcodes`
 **Working branch:** `feat/workform-shared-ask-dark-20261205`
 **Latest evidence/docs commit before this addendum:** `4532f4b0f5feef062ad9a6651c8e2c9eab018842` (homepage source-link correction: `047ee24d2500f8883bcd75062ebf7f740fd9ff8f`; regression test: `1e7e4ac94e3f9ca99ef4a0c71f241d164889e687`)
 **Classification:** development-branch evidence record; not a declaration that all ten applications are production complete.
 
-## December 6 current production readback — authoritative
+## December 7 current readback — authoritative (10:30 Asia/Manila)
 
-This section supersedes older hosting/version statements below for the current deployment snapshot. The older entries are retained as historical audit records.
+This section records the latest read-only repository and Cloudflare verification. It supersedes the 6 December production snapshot below. The source checkpoint was PR #18 head `77bb0674cf2eb5bd6ffa9c55e933ac36b62fcbd3`; this refresh itself is a documentation-only update on the same draft branch.
+
+### GitHub and CI
+- PR #18 is open, draft, unmerged, and mergeable; base `feat/workform-agent-v18-source-only-20261012`, 61 commits, 35 changed files, and zero submitted reviews at the reviewed head.
+- GitHub Actions PR run **#55** (`47729900966`), job `146336633725`, completed successfully on that exact head: **150/150 Node tests passed** across **31 test files**; zero failures/cancellations/skips; Node 22 syntax validation and the generated Live V1 module check passed; dependency audit reported **0 vulnerabilities**.
+- The Windows workstation `xlq` was offline at the recheck (last seen 22 hours earlier). No current local worktree cleanliness or fresh Microsoft Edge run is asserted.
+- The CI evidence is hosted Linux Node only. It is not a browser visual pass, production D1 acceptance, independent penetration test, or release qualification.
+
+### Cloudflare routes and active Workers
+The following were re-read from the personal Cloudflare account's zone route table, Worker settings, version lists, and deployment objects. All listed allocations are 100%.
+
+| Route / mapping | Worker | Active version | Deployment | Binding / compatibility |
+|---|---|---|---|---|
+| `/`, `/apps/`, `/ui-20261011/*` | `jemuel-workform-prism-v2` | `2bbc7d66-a1da-413c-b7fd-4d9c4eef65b2` (14) | `23c8239c-edd1-4e20-9c70-b444e26e3161` | no bindings; `2026-10-11` |
+| `/apps/api/*`, `/apps/live/*` | `jemuel-workform-live-v1` | `8956c2b0-8928-40b0-b1fe-d262ac9f6269` (4) | `fdc30d32-9086-4f09-b56b-4a620c374e30` | D1 `DB`; `2026-10-11` |
+| `/apps/agent/*` | `jemuel-workform-agent-public` | `e8366845-3021-4716-aa74-b1cebebc56b9` (6) | `5eab62de-8b74-480b-9348-b22ca0fdad8e` | no bindings; `2026-10-11`; public V7 |
+| `/apps/workbench/*` | `jemuel-workform-developer-workbench` | `866eff3d-8f38-49c4-a3e6-f044d2b3b134` (8) | `cdeed934-8154-4776-97a0-8b389fbf91de` | no bindings; `2026-10-11` |
+| Contract, Social, Code, Project, Interface app routes | `jemuel-workform-microapps-v2` | `251276bb-495c-4af2-8fc3-0af224b818f7` (9) | `2fbe5db3-fa4a-4730-9436-7a550f8e8e5e` | no bindings; `2026-10-11` |
+| `/apps/evidence/*` | `jemuel-workform-evidence-mono-v3` | `c32a3a83-5694-43b4-b1ab-a28405a8d95d` (3) | `8f2678e0-0b94-4218-ac84-b8ed6c8cf5a5` | no bindings; `2026-10-11` |
+| generic `/apps/*` fallback | `jemuel-workform-showcase-preview` | `c463b44a-f501-4348-8660-39fc1ba005ec` (3) | `da9561cf-3b40-45d1-9e0b-f3e17edf3d69` | no bindings; `2026-10-11` |
+| résumé / cover-letter fallback | `jemuel-daniel-portfolio` | `64579cb4-7e55-4526-a8fb-6cd4c5a0667b` (18) | `1fc2be3a-8ca9-4af4-91e2-ccbb84084ae5` | existing `AI`; `2026-10-06` |
+
+### Cloudflare security configuration
+- TLS 1.2 minimum; TLS 1.3 on; Always Use HTTPS on.
+- HSTS enabled for 15,552,000 seconds (six months), apex only, no subdomains and no preload.
+- SSL remains Full; the certificate is active and validation errors are empty. Do not change SSL mode until all applicable origins have been independently verified.
+- Security level is medium.
+- Managed WAF phase entrypoint has one enabled `execute` rule pointing to Cloudflare Managed Free Ruleset **v89**; the referenced managed ruleset contains **44/44 enabled rules**.
+- The active `http_ratelimit` ruleset version 2 contains one enabled rule for `/apps/api/*` and `/api/chat/stream`: 50 requests per IP/colo per 10-second period, 10-second mitigation.
+- The old Cloudflare rate-limit listing endpoint returns HTTP 410 because it is deprecated; the current rule was read through the Rulesets API.
+
+### Boundary
+No Worker upload/deployment, route change, binding change, D1 mutation, DNS update, or Cloudflare zone write occurred during this readback. The catalog source-link additions remain unshipped branch source. No new browser or live HTTPS acceptance is inferred from configuration reads. The Workflow/Knowledge, Pay, Agent V18, Code Lab V19, and Project Workspace V11 holds remain active.
+
+## Historical production readback — 6 December 2026 (superseded by the 7 December section above)
+
+This section records the production state as verified on 6 December 2026. It is retained as a historical audit record; the 7 December section above is the latest configuration readback.
 
 ### GitHub source state
 - PR #18 remains open, draft, and unmerged. Immediately before this documentation update, its head was `1e7e4ac94e3f9ca99ef4a0c71f241d164889e687`; GitHub reported `mergeable: false`, zero submitted reviews, and zero combined commit statuses. Keep the PR draft and do not merge.
