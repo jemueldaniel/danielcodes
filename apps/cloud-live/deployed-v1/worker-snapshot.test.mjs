@@ -34,7 +34,7 @@ test('recovered production V1 rejects unexpected paths and unsupported methods',
   assert.equal(unknown.status,404);
   assert.deepEqual(await unknown.json(),{ok:false,error:'NOT_FOUND'});
 
-  const put=await request('/apps/live/','PUT');
+  const put=await request('/apps/live/','PATCH');
   assert.equal(put.status,405);
   assert.equal(put.headers.get('content-type'),'application/json; charset=utf-8');
   assert.deepEqual(await put.json(),{ok:false,error:'METHOD_NOT_ALLOWED'});
