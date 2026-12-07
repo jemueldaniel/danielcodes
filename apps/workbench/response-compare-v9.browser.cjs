@@ -31,6 +31,23 @@ const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'C:/Users/xlqxl/node_mod
    const page=await context.newPage();
    page.on('pageerror',error=>errors.push({width,message:error.message}));
    await page.goto(origin+'/apps/workbench/',{waitUntil:'networkidle'});
+   const theme=await page.evaluate(()=>{
+    const root=document.documentElement;
+    const styles=[...document.querySelectorAll('style')].map(node=>node.textContent||'').join('\\n');
+    return {
+     meta:document.querySelector('meta[name="color-scheme"]')?.content||'',
+     scheme:getComputedStyle(root).colorScheme,
+     background:getComputedStyle(document.body).backgroundColor,
+     backgroundToken:getComputedStyle(root).getPropertyValue('--bg').trim(),
+     accent:getComputedStyle(root).getPropertyValue('--accent').trim(),
+     styles
+    };
+   });
+   pass(theme.meta==='dark','First-render color-scheme metadata is dark at '+width);
+   pass(theme.scheme==='dark','Computed browser color scheme is dark at '+width);
+   pass(theme.background==='rgb(11, 17, 25)'&&theme.backgroundToken==='#0b1119','Workbench canvas computes to the dark navy token at '+width);
+   pass(theme.accent==='#9ecbff','Ice-blue accent token is active at '+width);
+   pass(!theme.styles.includes('prefers-color-scheme:dark'),'No OS-dependent palette override remains at '+width);
    pass(await page.locator('#wbCompareButton').count()===1,'Response comparison control exists at '+width);
    pass(await page.locator('#wbCompareButton').isDisabled(),'Comparison waits for two confirmed JSON responses at '+width);
    pass(await page.locator('#wbCompareState').innerText()==='Waiting for two confirmed JSON responses.','Initial empty state is explicit at '+width);
