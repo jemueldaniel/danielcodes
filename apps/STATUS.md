@@ -326,3 +326,12 @@ This browser-only increment exercised the already deployed Social, Code Lab, Pro
 - The recovered Live V1 folder is a reference snapshot, not a deployment candidate. The parent directory's newer dark-first presentation and hardened Worker remain source-only under the existing Workflow/Knowledge hold.
 - The ten-card catalog change is source-only in PR #18. No Prism, Live V1, Agent, Microapps, Workbench or portfolio Worker was uploaded or deployed. No route, binding, D1 data or Cloudflare zone setting changed. Pay presentation, Workflow/Knowledge presentation, Agent V18, Code Lab V19 and Project Workspace V11 holds remain active.
 - Browser verification is distinct from this Node CI result. The Windows machine xlq was still offline at the last check; no new Microsoft Edge result is claimed for this increment.
+
+
+## 7 December 2026 — recovered production snapshot regression
+
+- Added `apps/cloud-live/deployed-v1/worker-snapshot.test.mjs` against the recovered exact production Live V1 module set. It verifies the live UI and JavaScript route content, content/security headers, unknown/out-of-scope path rejection, and unsupported PATCH rejection with the Worker's structured JSON error shape.
+- The test imports the historical snapshot in-process; it does not connect to D1, mutate production data, or make a live production request.
+- The first test iteration exposed two mismatches between assumed and actual legacy routing responses (structured JSON for 404, and PATCH—not PUT—is unsupported at the Worker method gate). The test was corrected to match the recovered implementation; no production source was changed.
+- GitHub Actions run **#50** (`47729822464`) on commit `12bb095d546a2ece4a2f125889883b065347c11c` passed **150/150 Node tests** across **31 test files**, zero failures. Syntax scan and generated-source checks passed. Dependency install audited 18 packages with **0 known vulnerabilities**.
+- This final source/test increment remains feature-branch only. It does not qualify or deploy the held Workflow/Knowledge presentation. No Cloudflare Worker, route, binding, D1 record, or zone setting changed.
