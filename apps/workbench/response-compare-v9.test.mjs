@@ -6,8 +6,9 @@ import {fileURLToPath} from 'node:url';
 import worker from './worker.mjs';
 
 const here=path.dirname(fileURLToPath(import.meta.url));
-const canonical=await readFile(path.join(here,'response-compare-v9.js'),'utf8');
-const workerSource=await readFile(path.join(here,'worker.mjs'),'utf8');
+const normalizeEol=text=>text.replace(/\r\n/g,'\n');
+const canonical=normalizeEol(await readFile(path.join(here,'response-compare-v9.js'),'utf8'));
+const workerSource=normalizeEol(await readFile(path.join(here,'worker.mjs'),'utf8'));
 const get=async pathname=>worker.fetch(new Request('https://jemueldaniel.website'+pathname));
 
 test('Workbench V9 serves the canonical response comparison module from the same origin',async()=>{
@@ -23,7 +24,7 @@ test('Workbench V9 serves the canonical response comparison module from the same
  const response=await get('/apps/workbench/response-compare.js');
  assert.equal(response.status,200);
  assert.match(response.headers.get('content-type'),/javascript/);
- assert.equal(await response.text(),canonical);
+ assert.equal(normalizeEol(await response.text()),canonical);
 
  const embedded=workerSource.match(/const WB_RESPONSE_COMPARE_CLIENT=("(?:\\.|[^"\\])*");/s);
  assert.ok(embedded,'generated Worker comparison source exists');

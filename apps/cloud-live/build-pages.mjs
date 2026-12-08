@@ -11,12 +11,16 @@ const artifacts = [
 
 let stale = false;
 for (const artifact of artifacts) {
-  const source = await readFile(path.join(root, artifact.source), 'utf8');
+  // Git may check text files out as CRLF on Windows. Normalize source text so
+  // generated module contents are deterministic across Windows and Linux.
+  const source = (await readFile(path.join(root, artifact.source), 'utf8')).replace(/\r\n/g, '\n');
   const expected = `export const ${artifact.exportName} = ${JSON.stringify(source)};\n`;
   const outputPath = path.join(root, artifact.output);
   let actual = '';
   try {
-    actual = await readFile(outputPath, 'utf8');
+    // Normalize the generated file's physical line endings as well. Its
+    // embedded source remains LF-canonical; only the file terminator varies.
+    actual = (await readFile(outputPath, 'utf8')).replace(/\r\n/g, '\n');
   } catch (error) {
     if (error.code !== 'ENOENT') throw error;
   }

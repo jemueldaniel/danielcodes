@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs';
 import {liveHtml} from '../cloud-live/page.mjs';
 import {liveJs} from '../cloud-live/client.mjs';
 
-const read=(path)=>readFileSync(new URL(path,import.meta.url),'utf8');
+const read=(path)=>readFileSync(new URL(path,import.meta.url),'utf8').replace(/\r\n/g,'\n');
 const popup='/ui-20261011/chat-widget-v9.js';
 const hasOnlyNonModalPopup=(html)=>{
   assert.equal(html.split('<script defer src="'+popup+'"></script>').length-1,1);
@@ -22,7 +22,7 @@ test('Workflow and Knowledge page defaults dark with the shared nonmodal Ask Dan
   assert.ok(html.includes('--accent:#c5dfff'));
 });
 
-test('compiled Cloudflare HTML and JS are byte-for-byte synchronized with their editable sources',()=>{
+test('compiled Cloudflare HTML and JS stay synchronized across line-ending conventions',()=>{
   assert.equal(liveHtml,read('../cloud-live/page.html'));
   assert.equal(liveJs,read('../cloud-live/client.js'));
 });
