@@ -28,3 +28,8 @@ A more extensive real D1/Edge browser acceptance attempt was **blocked by platfo
 The most recent publicly verified version remains the earlier Agent V7 Worker; personal portfolio V16 and microapps V17 remain live independently. Existing enhanced V12 Studio and Pay presentation publication restrictions are respected. This V18 work is a source-only, draft review handoff. Actual deployed-worker source hash preflight, real browser tests, production Cloudflare publication and public HTTPS tests are still outstanding.
 
 This bounded Agent sample is educational and does not establish all ten applications' complete production backend scope, independent professional accessibility certification, or employment results.
+
+
+## 5 December 2026 — regression refresh
+
+The V18-specific source contract remains **6/6 PASS**. The expanded full Workform Node suite now passes **140/140**, including new same-origin Ask Daniel/dark-theme consistency contracts for the guest Workflow/Knowledge page, résumé, and cover-letter templates. This does not change the publication boundary above: V18 remains local-only and the Edge/D1 browser qualification must not be retried or bypassed.

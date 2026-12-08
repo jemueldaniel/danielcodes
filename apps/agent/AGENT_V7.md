@@ -18,3 +18,13 @@ Qualification: run `node --test apps/agent/agent-v7.test.mjs`. Browser acceptanc
 - Reproduce live acceptance: `node apps/agent/agent-v7.live.cjs` with local Playwright Core and Microsoft Edge. The harness tests only the owner's fixed HTTPS origin and attempts cleanup in a finally block if intermediate checks fail.
 
 The app is still a **bounded browser orchestrator**, not an LLM/autonomous agent or durable atomic server-orchestration service. Contract EVM qualification, Studio/Pay release holds, SDK/MCP completion and all-ten production parity are separate tasks. This release did not copy proprietary startup or private job data.
+
+
+## Current production source reconciliation — 7 December 2026
+
+A new read-only Cloudflare content download confirms the active public Agent V7 Worker module byte-for-byte against public repository commit 4761b14190a5f7c4c8f71d069630b4a0ac72e846:
+
+- Active Cloudflare version: e8366845-3021-4716-aa74-b1cebebc56b9, 100% traffic; deployment 5eab62de-8b74-480b-9348-b22ca0fdad8e.
+- Exact deployed worker.mjs Git blob: d62953a88d2de4b6e44429c18d27da123ee0dc34 (41,666 bytes).
+- The source file and V7 tests are available at the pinned commit above. This is the currently deployed V7 implementation, not the held V18 cockpit at the current PR head.
+- This readback changes no Worker, route, binding or production data. Agent V18 remains source-only and its qualification hold is unchanged.
