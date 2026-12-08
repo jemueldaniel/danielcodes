@@ -11,8 +11,8 @@
 This section supersedes the 7 December opening snapshot. It combines the current PR state, exact-head GitHub Actions runs, and a read-only Cloudflare API readback taken on 8 December 2026. No production configuration or application data was changed during this review.
 
 ### GitHub and CI
-- PR #18 remains open, draft, unmerged, and mergeable, based on feat/workform-agent-v18-source-only-20261012, with zero submitted reviews. Current head: c9f4a8c9cf315e672d8e5f88c587c2db3cae416f; 86 commits and 37 changed files.
-- Exact-head PR run #102 (47758017012), job 146425713753, and push run #101 (47758006955), job 146425703133, both passed on the current head: 153/153 Node tests across 31 files; zero failures. Node 22 syntax checks passed, generated page.mjs/client.mjs synchronization passed, and the 18-package dependency audit reported 0 vulnerabilities.
+- PR #18 remains open, draft, unmerged, and mergeable, based on feat/workform-agent-v18-source-only-20261012, with zero submitted reviews. Application/test source checkpoint: c09da7d2ec505e6b7e43a47ad88f3b88cceb94ce; following documentation corrections do not change application code or tests.
+- Exact-checkpoint PR run #104 (47965807935), job 147139232114, and push run #103 (47965799557), job 147139205401, both passed: 153/153 Node tests across 31 files; zero failures. Node 22 syntax checks passed, generated page.mjs/client.mjs synchronization passed, and the 18-package dependency audit reported 0 vulnerabilities.
 - Interface Lab native testbench coverage is structural Node verification. The actual browser journey for visible input, valid submission, invalid submission, and announced result remains unverified.
 - Workbench V10's final cascade correction is deployed as Worker version 11. Exact source commit 670d2106a432be3defe905597b298a80ccec96d8; Git blob 55b08216d691833bddc6ef2aad22d16c99d5d011 matches the deployed version annotation. The 45-assertion Edge suite remains unexecuted because workstation xlq is offline.
 - The authorized Windows workstation xlq is offline (last seen about 45 hours before the 8 December readback). Its local worktree state and native Edge availability are unverified.
@@ -48,9 +48,9 @@ The current zone route table, deployment objects, Worker settings, and zone cont
 - Daniel Coins remain fictional and non-monetary. Workbench does not claim arbitrary URL access, packaged SDK functionality, or protocol-level MCP interoperability.
 - The independent security-scanner access denial remains in force; no full penetration test is claimed.
 - Hourly build automation remains paused because the scheduler does not support hourly recurrence.
-## Historical production readback — 6 December 2026 (superseded by the 7 December section above)
+## Historical production readback — 6 December 2026 (superseded by the 8 December section above)
 
-This section records the production state as verified on 6 December 2026. It is retained as a historical audit record; the 7 December section above is the latest configuration readback.
+This section records the production state as verified on 6 December 2026. It is retained as a historical audit record; the 8 December section above is the latest configuration readback.
 
 ### GitHub source state
 - PR #18 remains open, draft, and unmerged. Immediately before this documentation update, its head was `1e7e4ac94e3f9ca99ef4a0c71f241d164889e687`; GitHub reported `mergeable: false`, zero submitted reviews, and zero combined commit statuses. Keep the PR draft and do not merge.

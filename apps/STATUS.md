@@ -7,8 +7,8 @@ This block is the current source, release, and infrastructure reconciliation as 
 **Source control**
 - Repository: jemueldaniel/danielcodes.
 - Branch: feat/workform-shared-ask-dark-20261205.
-- PR #18 remains open, draft, unmerged, and mergeable, based on feat/workform-agent-v18-source-only-20261012, with zero submitted reviews. Current PR head: c9f4a8c9cf315e672d8e5f88c587c2db3cae416f; 86 commits and 37 changed files.
-- Exact-head GitHub Actions PR run #102 (47758017012; job 146425713753) and push run #101 (47758006955; job 146425703133) both completed successfully on the current head: 153/153 Node tests passed across 31 test files, zero failures. Node 22 syntax checks passed; generated page.mjs and client.mjs reported SYNC; npm ci audited 18 packages and reported 0 vulnerabilities.
+- PR #18 remains open, draft, unmerged, and mergeable, based on feat/workform-agent-v18-source-only-20261012, with zero submitted reviews. The application/test source checkpoint for this reconciliation is c09da7d2ec505e6b7e43a47ad88f3b88cceb94ce; the subsequent documentation corrections do not change application code or tests.
+- Exact-checkpoint GitHub Actions PR run #104 (47965807935; job 147139232114) and push run #103 (47965799557; job 147139205401) both completed successfully on that checkpoint: 153/153 Node tests passed across 31 test files, zero failures. Node 22 syntax checks passed; generated page.mjs and client.mjs reported SYNC; npm ci audited 18 packages and reported 0 vulnerabilities.
 - Interface Lab's native validation regression verifies the rendered disclosure, summary, associated label/input, required 3–30 character bounds, submit control, status region, and native validity-handler contract. It is a Node structural regression, not browser valid/invalid form acceptance; that browser journey remains unverified.
 - The Workbench dark-first V10 theme and final cascade correction are live as Worker version 11. Corrected source commit: 670d2106a432be3defe905597b298a80ccec96d8; source blob: 55b08216d691833bddc6ef2aad22d16c99d5d011. The GitHub file blob SHA was read back and matches the deployed version annotation. The 45-assertion Microsoft Edge suite (five theme assertions at each of nine viewport widths) has not run because the authorized Windows workstation is offline. Browser Rendering confirmed the served HTML contains the final theme stylesheet after the legacy styles, but did not verify computed browser colors or application interactions.
 - Added apps/DESIGN_BENCHMARKS_2026-12-07.md comparing xyflow, CodeMirror 6, Radix Primitives, and TanStack Table. The review recorded permissive MIT licensing/source checks and recommended no new runtime dependencies for the current Worker architecture; no third-party code or packages were added.
@@ -45,9 +45,9 @@ The active route table, deployment objects, Worker settings, and relevant zone s
 - Daniel Coins remain fictional and non-monetary. Workbench is a bounded same-origin HTTP/JSON inspector and does not claim a packaged SDK/MCP product.
 - The independent security-scanner access denial is not bypassed. No complete penetration test is claimed.
 - Hourly build automation remains paused because the scheduler does not support the requested hourly recurrence.
-## Historical snapshot — 6 December 2026 (superseded by the 7 December snapshot above)
+## Historical snapshot — 6 December 2026 (superseded by the 8 December snapshot above)
 
-This section records the source, hosting, and release state as it was known on 6 December 2026. It is retained for provenance; its current-state values are superseded by the 7 December snapshot at the top of this file.
+This section records the source, hosting, and release state as it was known on 6 December 2026. It is retained for provenance; its current-state values are superseded by the 8 December snapshot at the top of this file.
 
 **Source control**
 - Repository: `jemueldaniel/danielcodes`
