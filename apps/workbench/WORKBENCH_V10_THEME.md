@@ -68,3 +68,21 @@ Do not deploy this candidate until the real Edge browser suite passes at the nin
 ## Non-goals
 
 This increment does not change the fixed same-origin API allowlist, HTTP methods, guest persistence, backend behavior, response-comparison algorithm, request size bounds, or any production configuration. It does not add a light-mode toggle or a new framework dependency. It does not claim an accessibility certification or an independent penetration test.
+
+
+## Superseding production deployment — Workbench V11, 7 December 2026
+
+This addendum supersedes the earlier candidate-only publication statement above. The dark-first V10 theme source was corrected for CSS cascade order and then published to the existing independent Workbench Worker as version 11.
+
+- Worker: jemuel-workform-developer-workbench.
+- Production version: 11, ID e52fd5b9-aa73-42c5-aa4e-7c1b984ccaa0.
+- Production deployment: 550888fa-d722-4fce-9ae8-8fa0f3ed1452, 100% traffic.
+- Corrected Worker source commit: 670d2106a432be3defe905597b298a80ccec96d8. The branch file blob SHA 55b08216d691833bddc6ef2aad22d16c99d5d011 matches the deployed version's recorded commit and was read back from GitHub.
+- The existing route /apps/workbench/* is unchanged. Compatibility date 2026-10-11, empty compatibility flags, standard usage model, and zero bindings are preserved. No D1, DNS, or zone settings were changed for this release.
+- Previous Worker version 10 and Worker version 8 remain in version history for rollback.
+- GitHub Actions on the current PR head c9f4a8c9cf315e672d8e5f88c587c2db3cae416f passed 153/153 Node tests across 31 files; syntax, generated-module synchronization, and the 18-package audit (0 vulnerabilities) passed.
+- Cloudflare Browser Rendering loaded the public page at 390 × 900 with HTTP 200 and confirmed that the final scoped theme layer is emitted after the legacy Workbench CSS. The restrictive CSP prevented injected page assertions, so this does not verify computed colors, interactions, or visual quality.
+- The Microsoft Edge suite of 45 theme assertions across nine viewport widths remains unexecuted because the authorized workstation xlq is offline. No Edge acceptance or screenshot review is claimed.
+- This is a Workbench-only UI release. It does not qualify or release Workflow/Knowledge presentation, Pay presentation, Agent V18, Code Lab V19, or Project Workspace V11.
+
+The V10 candidate source, tests, and first deployment remain documented above as engineering history. For current production state, use this V11 addendum and the 8 December app status/release map.

@@ -1,55 +1,53 @@
 # Workform — Release Evidence Map
 
-**Review date:** 7 December 2026 (Asia/Manila)
-**Repository:** `jemueldaniel/danielcodes`
-**Working branch:** `feat/workform-shared-ask-dark-20261205`
-**Latest evidence/docs commit before this addendum:** `4532f4b0f5feef062ad9a6651c8e2c9eab018842` (homepage source-link correction: `047ee24d2500f8883bcd75062ebf7f740fd9ff8f`; regression test: `1e7e4ac94e3f9ca99ef4a0c71f241d164889e687`)
+**Review date:** 8 December 2026 (Asia/Manila)
+**Repository:** jemueldaniel/danielcodes
+**Working branch:** feat/workform-shared-ask-dark-20261205
+**Current PR head:** c9f4a8c9cf315e672d8e5f88c587c2db3cae416f (86 commits; 37 changed files)
 **Classification:** development-branch evidence record; not a declaration that all ten applications are production complete.
 
-## December 7 latest source/test readback — authoritative
+## 8 December current reconciliation — authoritative
 
-This section records the latest Workform source/test and design-research checkpoint. The Cloudflare route and security settings below were read-only verified on 7 December at approximately 11:37 Asia/Manila. The latest tested application code head is `93b91371be4c0e84d5b87b942da09b5a587b452d`; subsequent documentation commits record the same state and the candidate boundary. This section supersedes the older 6 December production snapshot below. No application runtime or production configuration was changed.
+This section supersedes the 7 December opening snapshot. It combines the current PR state, exact-head GitHub Actions runs, and a read-only Cloudflare API readback taken on 8 December 2026. No production configuration or application data was changed during this review.
 
 ### GitHub and CI
-- PR #18 remains open, draft, unmerged, and mergeable, based on `feat/workform-agent-v18-source-only-20261012`, with zero submitted reviews. Tested application code head `93b91371be4c0e84d5b87b942da09b5a587b452d` had 77 commits and 36 changed files.
-- Exact-head PR run **#86** (`47744595545`), job `146383377846`, and push run **#85** (`47744589219`), job `146383357453`, both passed: **152/152 Node tests** across **31 test files**, zero failures/cancellations/skips; Node 22 syntax checks and generated Live V1 module synchronization passed; the 18-package dependency audit reported **0 vulnerabilities**.
-- Interface Lab regression checks the actual rendered `<details id="v17NativeExtras">` initially collapsed state, named `Native control testbench` summary, associated `#validatedText` label, required 3–30 character input, native submit and live status contract. Real browser valid/invalid submission remains **unverified**.
-- Added Workbench V10 theme candidate in `apps/workbench/worker.mjs`. It sets deterministic dark-first charcoal/navy styling, ice-blue `#9ecbff` accent and neutral text; removes warm palette tokens and OS-dependent palette overrides, including a conflicting legacy V8 explorer override. Node test `Workbench V10 theme is dark-first...` is test #150 in the 152/152 suite.
-- The existing Edge script `apps/workbench/response-compare-v9.browser.cjs` now adds five computed-theme assertions at each of nine viewport widths (45 assertions total), including metadata and computed scheme, background, accent and absence of OS theme overrides. The Edge script itself has **not** run because the authorized Windows workstation is offline. No screenshot or browser-visual acceptance is claimed.
-- Added `apps/workbench/WORKBENCH_V10_THEME.md` (commit `23bf1cded27b7dbfedfa85408f386f6a1e3f98fd`) with the exact source commits, regression coverage, CI runs and release hold. Added `apps/DESIGN_BENCHMARKS_2026-12-07.md` (commit `f608d1123562b75fcd7249a7c6ce401b2072a0b8`) comparing xyflow, CodeMirror 6, Radix and TanStack Table, with MIT license/source review and no new dependencies. No third-party code was copied or installed.
-- The workstation `xlq` remains offline (last seen 23 hours ago). Current local worktree state and Microsoft Edge execution remain unverified.
-- These are hosted Linux Node CI results. They are not browser visual acceptance, live D1 qualification, penetration testing, or Worker release qualification.
-
-
-
-
+- PR #18 remains open, draft, unmerged, and mergeable, based on feat/workform-agent-v18-source-only-20261012, with zero submitted reviews. Current head: c9f4a8c9cf315e672d8e5f88c587c2db3cae416f; 86 commits and 37 changed files.
+- Exact-head PR run #102 (47758017012), job 146425713753, and push run #101 (47758006955), job 146425703133, both passed on the current head: 153/153 Node tests across 31 files; zero failures. Node 22 syntax checks passed, generated page.mjs/client.mjs synchronization passed, and the 18-package dependency audit reported 0 vulnerabilities.
+- Interface Lab native testbench coverage is structural Node verification. The actual browser journey for visible input, valid submission, invalid submission, and announced result remains unverified.
+- Workbench V10's final cascade correction is deployed as Worker version 11. Exact source commit 670d2106a432be3defe905597b298a80ccec96d8; Git blob 55b08216d691833bddc6ef2aad22d16c99d5d011 matches the deployed version annotation. The 45-assertion Edge suite remains unexecuted because workstation xlq is offline.
+- The authorized Windows workstation xlq is offline (last seen about 45 hours before the 8 December readback). Its local worktree state and native Edge availability are unverified.
+- Hosted Linux Node CI is not Microsoft Edge acceptance, visual screenshot review, full live D1 qualification, penetration testing, or release qualification for all ten applications.
 
 ### Cloudflare routes and active Workers
-The following were re-read from the personal Cloudflare account's zone route table, Worker settings, version lists, and deployment objects on 7 December around 11:37 Asia/Manila. All listed allocations are 100%.
+The current zone route table, deployment objects, Worker settings, and zone controls were re-read on 8 December 2026. All listed deployment allocations are 100%.
 
 | Route / mapping | Worker | Active version | Deployment | Binding / compatibility |
 |---|---|---|---|---|
-| `/`, `/apps/`, `/ui-20261011/*` | `jemuel-workform-prism-v2` | `2bbc7d66-a1da-413c-b7fd-4d9c4eef65b2` (14) | `23c8239c-edd1-4e20-9c70-b444e26e3161` | no bindings; `2026-10-11` |
-| `/apps/api/*`, `/apps/live/*` | `jemuel-workform-live-v1` | `8956c2b0-8928-40b0-b1fe-d262ac9f6269` (4) | `fdc30d32-9086-4f09-b56b-4a620c374e30` | D1 `DB`; `2026-10-11` |
-| `/apps/agent/*` | `jemuel-workform-agent-public` | `e8366845-3021-4716-aa74-b1cebebc56b9` (6) | `5eab62de-8b74-480b-9348-b22ca0fdad8e` | no bindings; `2026-10-11`; public V7 |
-| `/apps/workbench/*` | `jemuel-workform-developer-workbench` | `866eff3d-8f38-49c4-a3e6-f044d2b3b134` (8) | `cdeed934-8154-4776-97a0-8b389fbf91de` | no bindings; `2026-10-11` |
-| Contract, Social, Code, Project, Interface app routes | `jemuel-workform-microapps-v2` | `251276bb-495c-4af2-8fc3-0af224b818f7` (9) | `2fbe5db3-fa4a-4730-9436-7a550f8e8e5e` | no bindings; `2026-10-11` |
-| `/apps/evidence/*` | `jemuel-workform-evidence-mono-v3` | `c32a3a83-5694-43b4-b1ab-a28405a8d95d` (3) | `8f2678e0-0b94-4218-ac84-b8ed6c8cf5a5` | no bindings; `2026-10-11` |
-| generic `/apps/*` fallback | `jemuel-workform-showcase-preview` | `c463b44a-f501-4348-8660-39fc1ba005ec` (3) | `da9561cf-3b40-45d1-9e0b-f3e17edf3d69` | no bindings; `2026-10-11` |
-| résumé / cover-letter fallback | `jemuel-daniel-portfolio` | `64579cb4-7e55-4526-a8fb-6cd4c5a0667b` (18) | `1fc2be3a-8ca9-4af4-91e2-ccbb84084ae5` | existing `AI`; `2026-10-06` |
+| /, /apps/, /ui-20261011/* | jemuel-workform-prism-v2 | 14 · 2bbc7d66-a1da-413c-b7fd-4d9c4eef65b2 | 23c8239c-edd1-4e20-9c70-b444e26e3161 | no bindings; 2026-10-11 |
+| /apps/api/*, /apps/live/* | jemuel-workform-live-v1 | 4 · 8956c2b0-8928-40b0-b1fe-d262ac9f6269 | fdc30d32-9086-4f09-b56b-4a620c374e30 | D1 DB; 2026-10-11 |
+| /apps/agent/* | jemuel-workform-agent-public | 6 · e8366845-3021-4716-aa74-b1cebebc56b9 | 5eab62de-8b74-480b-9348-b22ca0fdad8e | no bindings; 2026-10-11; public V7 |
+| /apps/workbench/* | jemuel-workform-developer-workbench | 11 · e52fd5b9-aa73-42c5-aa4e-7c1b984ccaa0 | 550888fa-d722-4fce-9ae8-8fa0f3ed1452 | no bindings; 2026-10-11 |
+| Contract, Social, Code, Project, Interface routes | jemuel-workform-microapps-v2 | 9 · 251276bb-495c-4af2-8fc3-0af224b818f7 | 2fbe5db3-fa4a-4730-9436-7a550f8e8e5e | no bindings; 2026-10-11 |
+| /apps/evidence/* | jemuel-workform-evidence-mono-v3 | 3 · c32a3a83-5694-43b4-b1ab-a28405a8d95d | 8f2678e0-0b94-4218-ac84-b8ed6c8cf5a5 | no bindings; 2026-10-11 |
+| generic /apps/* fallback | jemuel-workform-showcase-preview | 3 · c463b44a-f501-4348-8660-39fc1ba005ec | da9561cf-3b40-45d1-9e0b-f3e17edf3d69 | no bindings; 2026-10-11 |
+| résumé / cover-letter fallback | jemuel-daniel-portfolio | 18 · 64579cb4-7e55-4526-a8fb-6cd4c5a0667b | 1fc2be3a-8ca9-4af4-91e2-ccbb84084ae5 | existing AI binding; 2026-10-06 |
 
 ### Cloudflare security configuration
-- TLS 1.2 minimum; TLS 1.3 on; Always Use HTTPS on.
+- TLS 1.2 minimum; TLS 1.3 enabled; Always Use HTTPS enabled.
 - HSTS enabled for 15,552,000 seconds (six months), apex only, no subdomains and no preload.
-- SSL remains Full; the certificate is active and validation errors are empty. Do not change SSL mode until all applicable origins have been independently verified.
-- Security level is medium.
-- Managed WAF phase entrypoint has one enabled `execute` rule pointing to Cloudflare Managed Free Ruleset **v89**; the referenced managed ruleset contains **44/44 enabled rules**.
-- The active `http_ratelimit` ruleset version 2 contains one enabled rule for `/apps/api/*` and `/api/chat/stream`: 50 requests per IP/colo per 10-second period, 10-second mitigation.
-- The old Cloudflare rate-limit listing endpoint returns HTTP 410 because it is deprecated; the current rule was read through the Rulesets API.
+- SSL remains Full; security level is medium. Do not change SSL mode until all applicable origins have been independently verified.
+- Managed WAF phase entrypoint has one enabled execute rule referencing Cloudflare Managed Free Ruleset v89; all 44/44 rules in the referenced managed ruleset are enabled.
+- Active http_ratelimit ruleset v2 has one enabled rule for /apps/api/* and /api/chat/stream: 50 requests per IP/colo per 10-second period, 10-second mitigation.
+- The legacy rate_limits listing endpoint is deprecated (HTTP 410); the active limit was verified through the Rulesets API.
 
-### Boundary
-No Worker upload/deployment, route change, binding change, D1 mutation, DNS update, or Cloudflare zone write occurred during this readback or the following source-only changes. The catalog source-link additions, open-source benchmark, and Workbench V10 theme candidate remain unshipped branch source. The Workbench Worker stays at version 8 with 100% allocation; the V10 theme has not been deployed. The native Interface Lab valid/invalid form journey and the Workbench V10 Edge visual suite remain unverified; Node contract tests do not replace browser acceptance. The Workflow/Knowledge, Pay, Agent V18, Code Lab V19, and Project Workspace V11 holds remain active.
-
+### Current release and verification boundaries
+- No Worker upload/deployment, route or binding change, D1 mutation, DNS update, or Cloudflare zone write occurred during the 8 December readback.
+- Workbench V11 is live at 100% on its existing independent route. Browser Rendering returned HTTP 200 at 390 × 900 and confirmed the final theme stylesheet appears after the legacy CSS; it did not establish computed-style or interaction acceptance. The required 45 Microsoft Edge assertions and visual screenshot review remain outstanding.
+- PR #18 remains draft and unmerged. The homepage/catalog recruiter source-link improvements and other source-only PR changes have not been published to Prism by this review.
+- Workflow/Knowledge presentation, Pay presentation, Agent V18, Code Lab V19, and Project Workspace V11 holds remain active. Public Agent remains V7. No alternate Worker, route, host, credential, or tool was used to route around a hold.
+- Daniel Coins remain fictional and non-monetary. Workbench does not claim arbitrary URL access, packaged SDK functionality, or protocol-level MCP interoperability.
+- The independent security-scanner access denial remains in force; no full penetration test is claimed.
+- Hourly build automation remains paused because the scheduler does not support hourly recurrence.
 ## Historical production readback — 6 December 2026 (superseded by the 7 December section above)
 
 This section records the production state as verified on 6 December 2026. It is retained as a historical audit record; the 7 December section above is the latest configuration readback.

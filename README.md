@@ -39,12 +39,13 @@ The public portfolio assistant is limited to public portfolio material. Private 
 
 Daniel Coins are fictional, non-redeemable, and have no monetary value. A local preview or deterministic demo must never be described as a real payment, wallet, chain, or human social network.
 
-## Developer Workbench V9 — live release
+## Developer Workbench V10 theme — production Worker V11
 
 The live [Developer Workbench](https://jemueldaniel.website/apps/workbench/) includes a bounded, read-only response comparison. It compares the two latest confirmed same-origin HTTP JSON responses, identifies added/removed/changed paths, and keeps only two snapshots in tab memory. It does not add an API endpoint, persistent storage, external request, arbitrary-URL access, packaged SDK, or protocol-level MCP.
 
-The current Worker release is Cloudflare version 8 at 100% traffic; exact deployment, source hashes, nine-width UI acceptance, live guest D1 journey, cleanup evidence, and limitations are recorded in [the Workbench release handoff](apps/workbench/WORKBENCH_V8.md) and [the app status ledger](apps/STATUS.md).
+The dark-first navy / ice-blue theme with the final cascade correction is live on Cloudflare Worker version 11 at 100% traffic (deployment 550888fa-d722-4fce-9ae8-8fa0f3ed1452). The existing /apps/workbench/* route, compatibility date, and zero-binding configuration are preserved. The corrected source commit is 670d2106a432be3defe905597b298a80ccec96d8; its Git blob SHA matches the deployed version annotation.
 
+GitHub Actions on the current PR head passed 153/153 Node tests across 31 files, with generated-source synchronization and the 18-package dependency audit (0 vulnerabilities). This is hosted Linux CI, not browser acceptance. Cloudflare Browser Rendering confirmed the final theme stylesheet is emitted after the legacy CSS at 390 × 900, but did not verify computed colors or interactions. The 45-assertion Microsoft Edge suite across nine widths and the screenshot review remain outstanding because the authorized Windows workstation is offline. See [the Workbench V10 theme and V11 release record](apps/workbench/WORKBENCH_V10_THEME.md) and [the current app status ledger](apps/STATUS.md).
 ## Repeatable source regression
 
 The Workform branch has a GitHub Actions Node regression workflow. It installs the pinned offline EVM dependencies, syntax-checks Workform modules, verifies the generated Workflow/Knowledge Worker modules against their editable sources, and runs all `apps/**/*.test.mjs` tests. The 6 December 2026 run passed **147/147** tests. See [the app status ledger](apps/STATUS.md) for the exact run, source checkpoint, and what this CI result does not verify.
